@@ -1,0 +1,46 @@
+/* section-heading.css */
+
+.hp-top-heading-eyebrow {
+  margin: 0 0 var(--heading-margin-bottom);
+  font-family: var(--font-heading);
+  font-size: var(--font-size-xl);
+  font-weight: var(--font-weight-regular);
+  line-height: var(--line-height-heading);
+  text-wrap: balance;
+}
+
+.hp-top-heading-eyebrow--red {
+  color: var(--hp-red);
+  margin: 0 0 var(--heading-margin-bottom);
+  font-family: var(--font-heading);
+  font-size: var(--font-size-xl);
+  font-weight: var(--font-weight-regular);
+  line-height: var(--line-height-heading);
+  text-wrap: balance;
+}
+
+.hp-top-heading-eyebrow--white {
+  color: var(--hp-white);
+  margin: 0 0 var(--heading-margin-bottom);
+  font-family: var(--font-heading);
+  font-size: var(--font-size-xl);
+  font-weight: var(--font-weight-regular);
+  line-height: var(--line-height-heading);
+  text-wrap: balance;
+}
+
+.hp-top-heading-eyebrow--black {
+  color: var(--hp-black);
+  margin: 0 0 var(--heading-margin-bottom);
+  font-family: var(--font-heading);
+  font-size: var(--font-size-xl);
+  font-weight: var(--font-weight-regular);
+  line-height: var(--line-height-heading);
+  text-wrap: balance;
+}
+
+@media (max-width: 480px) {
+  .hp-top-heading-eyebrow {
+    font-size: var(--font-size-lg);
+  }
+}

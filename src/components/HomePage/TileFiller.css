@@ -1,0 +1,382 @@
+/* ==========================================================================
+   08. TILE MATCH (FILLER)
+   ========================================================================== */
+
+/* ----- Desktop ----- */
+
+.FILLER-hp-tilematch-match-section {
+    --hero-color: #ff0808;
+    --selected-color: #a99a84;
+    background: var(--hero-color);
+    min-height: 80vh;
+    margin: 80px 0;
+    display: flex;
+    align-items: center;
+    overflow: hidden;
+    transition: background-color .45s ease;
+    font-family: "Abel", sans-serif;
+}
+
+.FILLER-hp-tilematch-match-content {
+    color: #fff;
+    padding: 55px 0px 100px 0;
+}
+
+.FILLER-hp-tilematch-match-title {
+    font-size: clamp(20px, 3vw, 40px);
+    text-transform: uppercase;
+    font-weight: 600;
+    margin: 75px 0px 20px 0px;
+}
+
+.FILLER-hp-tilematch-title-dots {
+    display: block;
+    width: 78px;
+    border-top: 2px dotted #fff;
+    margin-bottom: 25px;
+}
+
+.FILLER-hp-tilematch-match-description {
+    font-size: clamp(16px, 1.3vw, 12px);
+    line-height: 1.70;
+    margin-bottom: 20px;
+    text-transform: capitalize;
+    font-weight: 600;
+    font-family: 'Raleway';
+}
+
+.FILLER-hp-tilematch-explore-btn {
+    margin-top: 30px;
+    width: 270px;
+    max-width: 100%;
+    min-height: 65px;
+    border: 0;
+    font-weight: 600;
+    background: #fff;
+    color: #ff0808;
+    font-size: 20px;
+    transition: transform .25s ease, background-color .25s ease, color .25s ease;
+    transform-origin: center;
+    text-decoration: none;
+    font-family: 'Raleway';
+}
+
+.FILLER-hp-tilematch-explore-btn:hover,
+.FILLER-hp-tilematch-explore-btn:focus-visible {
+    background: #fff;
+    color: #ff0808;
+    transform: scale(1.08);
+}
+
+.FILLER-hp-tilematch-product-card {
+    width: 100%;
+    max-width: 500px;
+    margin: 0 auto;
+    border-radius: 38px;
+    overflow: hidden;
+    background: #d9e6ec;
+    position: relative;
+    isolation: isolate;
+    box-shadow: 0 18px 45px rgba(0, 0, 0, .12);
+}
+
+/* The selected colour sits BEHIND the transparent PNG. */
+.FILLER-hp-tilematch-visual-stage {
+    position: relative;
+    height: clamp(340px, 34vw, 390px);
+    background: var(--selected-color);
+    overflow: hidden;
+    transition: background-color .45s ease;
+}
+
+.FILLER-hp-tilematch-product-image {
+    position: absolute;
+    inset: 0;
+    display: block;
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    object-position: center;
+    user-select: none;
+    -webkit-user-drag: none;
+    pointer-events: none;
+}
+
+.FILLER-hp-tilematch-color-stage {
+    min-height: 205px;
+    background: #d9e6ec;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    padding: 28px 22px;
+}
+
+.FILLER-hp-tilematch-color-carousel {
+    width: 100%;
+    max-width: 490px;
+    user-select: none;
+    touch-action: pan-y;
+    cursor: grab;
+}
+
+.FILLER-hp-tilematch-color-carousel.dragging {
+    cursor: grabbing;
+}
+
+.FILLER-hp-tilematch-slider-shell {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    width: 100%;
+    padding: 16px 14px;
+    border-radius: 100px;
+    background: rgba(255, 255, 255, .96);
+    box-shadow: 0 12px 35px rgba(0, 0, 0, .13);
+    overflow: visible;
+}
+
+.FILLER-hp-tilematch-slider-arrow {
+    flex: 0 0 45px;
+    width: 45px;
+    height: 45px;
+    border: 0;
+    border-radius: 50%;
+    background: #666;
+    color: #fff;
+    font: 400 40px / 1 "Abel", sans-serif;
+    display: grid;
+    place-items: center;
+    box-shadow: 0 6px 15px rgba(0, 0, 0, .12);
+    cursor: pointer;
+    transition: transform .25s ease, background-color .25s ease;
+    position: relative;
+    z-index: 2;
+}
+
+.FILLER-hp-tilematch-slider-arrow:hover,
+.FILLER-hp-tilematch-slider-arrow:focus-visible {
+    background: #292929;
+    transform: scale(1.08);
+}
+
+.FILLER-hp-tilematch-slider-viewport {
+    flex: 1 1 auto;
+    min-width: 0;
+    overflow: hidden;
+    padding: 8px 0;
+}
+
+.FILLER-hp-tilematch-color-track {
+    display: flex;
+    align-items: center;
+    gap: var(--circle-gap);
+    width: max-content;
+    will-change: transform;
+    transition: transform 350ms cubic-bezier(.22, .61, .36, 1);
+}
+
+.FILLER-hp-tilematch-color-track.no-transition {
+    transition: none !important;
+}
+
+.FILLER-hp-tilematch-color-item {
+    flex: 0 0 var(--circle-size);
+    width: var(--circle-size);
+    height: var(--circle-size);
+    padding: 0;
+    border: 0;
+    border-radius: 50%;
+    background: var(--swatch);
+    box-shadow: 0 8px 16px rgba(0, 0, 0, .16);
+    cursor: pointer;
+    transform: scale(1);
+    transition: transform .25s ease, box-shadow .25s ease;
+    -webkit-tap-highlight-color: transparent;
+}
+
+.FILLER-hp-tilematch-color-item:hover {
+    transform: scale(1.08);
+}
+
+.FILLER-hp-tilematch-color-item.FILLER-active {
+    transform: scale(1.12);
+    box-shadow: 0 0 0 6px #fff, 0 10px 24px rgba(0, 0, 0, .22);
+    z-index: 1;
+}
+
+.FILLER-hp-tilematch-color-item:focus-visible,
+.FILLER-hp-tilematch-slider-arrow:focus-visible,
+.FILLER-hp-tilematch-explore-btn:focus-visible {
+    outline: 3px solid #222;
+    outline-offset: 4px;
+}
+
+/* FILLER custom layout: Bootstrap-free and isolated to this component */
+.FILLER-hp-tilematch-match-section .FILLER-container {
+    width: min(100%, 1536px);
+    margin-inline: auto;
+    padding-inline: clamp(10px, 4vw, 60px);
+}
+
+.FILLER-hp-tilematch-match-section .FILLER-row {
+    display: flex;
+    align-items: center;
+    flex-wrap: wrap;
+    gap: 24px;
+}
+
+.FILLER-hp-tilematch-match-section .FILLER-col {
+    flex: 1 1 calc(50% - 12px);
+    min-width: 0;
+}
+
+.FILLER-hp-tilematch-match-section .FILLER-button {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    border-radius: 0;
+}
+
+/* ----- Tablet ----- */
+
+@media (max-width: 991.98px) {
+
+    .FILLER-hp-tilematch-match-section,
+    .FILLER-hp-tilematch-match-section .container-fluid,
+    .FILLER-hp-tilematch-match-section .row,
+    .FILLER-hp-tilematch-match-section [class*="col-"] {
+        box-sizing: border-box;
+    }
+
+    .FILLER-hp-tilematch-match-section button,
+    .FILLER-hp-tilematch-match-section a,
+    .FILLER-hp-tilematch-match-section p,
+    .FILLER-hp-tilematch-match-section h2 {
+        font-family: var(--primry-font);
+    }
+
+    .FILLER-hp-tilematch-match-section {
+        --hero-color: #ff0808;
+        --selected-color: #a99a84;
+        --circle-size: 48px;
+        --circle-gap: 8px;
+        padding: 0px 0;
+        margin: 1px;
+    }
+
+    .FILLER-hp-tilematch-match-content {
+        margin: 10px 0px 75px 0px;
+    }
+
+    .FILLER-hp-tilematch-product-card {
+        max-width: 600px;
+    }
+
+    .FILLER-hp-tilematch-visual-stage {
+        height: clamp(320px, 62vw, 420px);
+    }
+
+    .FILLER-hp-tilematch-color-stage {
+        min-height: 185px;
+    }
+
+    .FILLER-hp-tilematch-match-section .FILLER-col {
+        flex-basis: 100%;
+    }
+
+    .FILLER-hp-tilematch-match-section .FILLER-container {
+        padding-inline: 24px;
+    }
+}
+
+/* ----- Mobile ----- */
+
+@media (max-width: 575.98px) {
+
+    .FILLER-hp-tilematch-match-section,
+    .FILLER-hp-tilematch-match-section .container-fluid,
+    .FILLER-hp-tilematch-match-section .row,
+    .FILLER-hp-tilematch-match-section [class*="col-"] {
+        box-sizing: border-box;
+    }
+
+    .FILLER-hp-tilematch-match-section button,
+    .FILLER-hp-tilematch-match-section a,
+    .FILLER-hp-tilematch-match-section p,
+    .FILLER-hp-tilematch-match-section h2 {
+        font-family: var(--primry-font);
+    }
+
+    .FILLER-hp-tilematch-match-section {
+        --hero-color: #ff0808;
+        --selected-color: #a99a84;
+        --circle-size: 48px;
+        --circle-gap: 8px;
+        padding: 60px 0;
+    }
+
+    .FILLER-hp-tilematch-match-title {
+        font-size: 31px;
+        margin-bottom: 24px;
+    }
+
+    .FILLER-hp-tilematch-match-description {
+        font-size: 17px;
+        line-height: 1.6;
+        margin-bottom: 17px;
+        text-transform: capitalize;
+        font-family: 'Raleway';
+    }
+
+    .FILLER-hp-tilematch-explore-btn {
+        margin-top: 15px;
+        min-height: 58px;
+        font-size: 21px;
+        width: 100%;
+    }
+
+    .FILLER-hp-tilematch-product-card {
+        border-radius: 25px;
+    }
+
+    .FILLER-hp-tilematch-visual-stage {
+        height: clamp(280px, 78vw, 360px);
+    }
+
+    .FILLER-hp-tilematch-color-stage {
+        min-height: 145px;
+        padding: 20px 10px;
+    }
+
+    .FILLER-hp-tilematch-slider-shell {
+        gap: 6px;
+        padding: 12px 8px;
+    }
+
+    .FILLER-hp-tilematch-slider-arrow {
+        flex-basis: 34px;
+        width: 34px;
+        height: 34px;
+        font-size: 25px;
+    }
+
+    .FILLER-hp-tilematch-color-item.FILLER-active {
+        box-shadow: 0 0 0 4px #fff, 0 8px 16px rgba(0, 0, 0, .2);
+    }
+
+    .FILLER-hp-tilematch-match-section .FILLER-container {
+        padding-inline: 16px;
+    }
+}
+
+/* ----- Accessibility — reduced motion ----- */
+
+@media (prefers-reduced-motion: reduce) {
+
+    .FILLER-hp-tilematch-match-section *,
+    .FILLER-hp-tilematch-match-section *::before,
+    .FILLER-hp-tilematch-match-section *::after {
+        transition-duration: .01ms !important;
+        scroll-behavior: auto !important;
+    }
+}

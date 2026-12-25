@@ -1,0 +1,423 @@
+/* ===== COMPONENT BASE ===== */
+
+.applying-job-form {
+  width: 100%;
+  margin: 0 auto;
+  background: #fff;
+  color: #222;
+ 
+  line-height: 1.78;
+  box-sizing: border-box;
+}
+
+.applying-job-form *,
+.applying-job-form *::before,
+.applying-job-form *::after {
+  box-sizing: border-box;
+}
+
+.applying-job-form h1,
+.applying-job-form h2,
+.applying-job-form p,
+.applying-job-form ol {
+  margin: 0;
+}
+
+.applying-job-form h1,
+.applying-job-form h2 {
+  color: #202020;
+  font-family: var(--font-primary);
+  /* font-weight: 300; */
+  line-height: 1.2;
+  letter-spacing: .1px;
+}
+
+.applying-job-form p {
+  margin: 0 0 20px;
+}
+
+.applying-job-form strong {
+  color: #111;
+  font-weight: 700;
+}
+
+.applying-job-form-container {
+  width: 100%;
+  max-width: 1588px;
+  margin: 0 auto;
+  padding-left: 46px;
+  padding-right: 46px;
+}
+
+.applying-job-form-divider {
+  width: 64px;
+  border-top: 1px dotted #666;
+  margin: 26px 0 22px;
+}
+
+/* ===== LIGHT MARBLE BACKGROUND ===== */
+
+.applying-job-form-intro,
+.applying-job-form-info {
+  background-color: #fafafa;
+  background-image:
+    linear-gradient(
+      113deg,
+      transparent 0%,
+      rgba(211, 211, 211, .14) 24%,
+      transparent 29%,
+      transparent 62%,
+      rgba(213, 213, 213, .11) 68%,
+      transparent 73%
+    ),
+    linear-gradient(
+      162deg,
+      transparent 0%,
+      rgba(217, 217, 217, .09) 41%,
+      transparent 47%,
+      transparent 81%,
+      rgba(200, 200, 200, .07) 86%,
+      transparent 92%
+    ),
+    linear-gradient(
+      30deg,
+      #fdfdfd,
+      #f9f9f9 46%,
+      #fff 80%
+    );
+}
+
+/* ===== SECTION 1: INTRODUCTION ===== */
+
+.applying-job-form-intro {
+  padding: 79px 0 31px;
+}
+
+.applying-job-form-eyebrow {
+  display: block;
+  margin-bottom: 8px;
+  color: #ed1b24;
+  /* font-family: 'Roboto Condensed', 'Arial Narrow', sans-serif;
+  font-size: 13px; */
+  font-weight: 700;
+  line-height: 1.3;
+}
+
+.applying-job-form-intro .applying-job-form-divider {
+  margin-top: 25px;
+  margin-bottom: 23px;
+}
+
+.applying-job-form-intro p:last-child {
+  margin-bottom: 0;
+}
+
+/* ===== SECTION 2: IMAGE + FORM ===== */
+
+.applying-job-form-apply {
+  background: #fff;
+  padding: 128px 0 125px;
+}
+
+.applying-job-form-apply-grid {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
+  gap: 65px;
+  align-items: center;
+}
+
+.applying-job-form-image {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  min-width: 0;
+}
+
+.applying-job-form-image img {
+  display: block;
+  width: 100%;
+  max-width: 570px;
+  height: auto;
+  object-fit: contain;
+}
+
+/* ===== FORM FIELDS ===== */
+
+.applying-job-form-fields {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  min-width: 0;
+  gap: 19px;
+}
+
+.applying-job-form-name-row {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 17px;
+  width: 100%;
+}
+
+.applying-job-form-fields input {
+  width: 100%;
+  min-width: 0;
+  height: 42px;
+  display: block;
+  padding: 0 16px;
+  border: 1px solid #181722;
+  border-radius: 6px;
+  outline: none;
+  /* background: #181722; */
+  /* color: #fff; */
+  font-weight:  400;
+  box-shadow: none;
+  appearance: none;
+  transition:
+    border-color .3s ease,
+    box-shadow .3s ease;
+}
+
+.applying-job-form-fields input::placeholder {
+  color: #656566;
+  opacity: 1;
+}
+
+.applying-job-form-fields input:focus {
+  border-color: #f52323;
+  box-shadow: 0 0 0 2px rgba(35, 123, 245, .17);
+}
+
+/* ===== SUBMIT BUTTON ===== */
+
+.applying-job-form-submit {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  padding: 9px 21px;
+  min-height: 42px;
+  border: 0;
+  border-radius: 6px;
+  background: #f52323;
+  color: #fff;
+  font-weight: 600;
+  line-height: 1.3;
+  cursor: pointer;
+  transition:
+    background-color .3s ease,
+    transform .3s ease;
+}
+
+.applying-job-form-submit:hover {
+  background: #f6f6f6;
+  color: black;
+  border: 1px solid black;
+  /* transform: translateY(-1px); */
+}
+
+.applying-job-form-submit:focus-visible {
+  outline: 2px solid #f52323;
+  outline-offset: 3px;
+}
+
+/* ===== HIDDEN ACCESSIBLE LABELS ===== */
+
+.applying-job-form-sr-only {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  padding: 0;
+  margin: -1px;
+  overflow: hidden;
+  clip: rect(0, 0, 0, 0);
+  white-space: nowrap;
+  border: 0;
+}
+
+/* ===== SECTION 3: CAREER INFORMATION ===== */
+
+.applying-job-form-info {
+  padding: 14px 0 108px;
+}
+
+.applying-job-form-info-grid {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  column-gap: 56px;
+  row-gap: 127px;
+  align-items: start;
+}
+
+.applying-job-form-info-block {
+  min-width: 0;
+}
+
+.applying-job-form-info-block h2 {
+  /* font-size: 39px; */
+  max-width: 720px;
+}
+
+.applying-job-form-info-block .applying-job-form-divider {
+  margin: 27px 0 20px;
+}
+
+.applying-job-form-info-block p {
+  margin-bottom: 22px;
+}
+
+.applying-job-form-info-block ol {
+  padding-left: 19px;
+  margin: 0 0 22px;
+}
+
+.applying-job-form-info-block li {
+  margin: 0;
+  padding: 0;
+  line-height: 1.78;
+}
+
+.applying-job-form-info-block p:last-child {
+  margin-bottom: 0;
+}
+
+/* ===== LAPTOP RESPONSIVE ===== */
+
+@media (max-width: 1200px) {
+  .applying-job-form-container {
+    padding-left: 34px;
+    padding-right: 34px;
+  }
+ 
+
+  .applying-job-form-intro {
+    padding-top: 60px;
+  }
+
+  .applying-job-form-apply {
+    padding: 92px 0 90px;
+  }
+
+  .applying-job-form-apply-grid {
+    gap: 35px;
+  }
+
+  .applying-job-form-fields {
+    gap: 15px;
+  }
+
+  .applying-job-form-info-grid {
+    column-gap: 35px;
+    row-gap: 95px;
+  }
+ 
+}
+
+/* ===== TABLET RESPONSIVE ===== */
+
+@media (max-width: 800px) {
+  .applying-job-form-container {
+    padding-left: 25px;
+    padding-right: 25px;
+  }
+
+  .applying-job-form-apply-grid {
+    grid-template-columns: minmax(0, 1fr);
+    gap: 38px;
+  }
+
+  .applying-job-form-image img {
+    max-width: 450px;
+  }
+
+  .applying-job-form-apply {
+    padding: 60px 0 75px;
+  }
+
+  .applying-job-form-info-grid {
+    column-gap: 27px;
+    row-gap: 70px;
+  }
+ 
+}
+
+/* ===== MOBILE RESPONSIVE ===== */
+
+@media (max-width: 600px) {
+  .applying-job-form {
+    /* font-size: 14px; */
+    line-height: 1.7;
+  }
+
+  .applying-job-form-container {
+    padding-left: 20px;
+    padding-right: 20px;
+  }
+
+  .applying-job-form-intro {
+    padding: 35px 0 35px;
+  }
+
+  .applying-job-form-divider,
+  .applying-job-form-intro .applying-job-form-divider {
+    margin: 18px 0 18px;
+  }
+
+  .applying-job-form p {
+    margin-bottom: 15px;
+  }
+
+  .applying-job-form-apply {
+    padding: 42px 0 60px;
+  }
+
+  .applying-job-form-apply-grid {
+    gap: 28px;
+  }
+
+  .applying-job-form-fields {
+    gap: 13px;
+  }
+
+  .applying-job-form-fields input {
+    height: 42px;
+    /* font-size: 13px; */
+  }
+
+  .applying-job-form-name-row {
+    gap: 11px;
+  }
+
+  .applying-job-form-info {
+    padding: 35px 0 65px;
+  }
+
+  .applying-job-form-info-grid {
+    grid-template-columns: minmax(0, 1fr);
+    gap: 46px;
+  }
+ 
+  .applying-job-form-info-block .applying-job-form-divider {
+    margin: 18px 0 16px;
+  }
+}
+
+/* ===== SMALL MOBILE ===== */
+
+@media (max-width: 360px) {
+  .applying-job-form-container {
+    padding-left: 15px;
+    padding-right: 15px;
+  }
+
+  .applying-job-form-name-row {
+    grid-template-columns: 1fr;
+  }
+}
+
+/* ===== REDUCED MOTION ===== */
+
+@media (prefers-reduced-motion: reduce) {
+  .applying-job-form-fields input,
+  .applying-job-form-submit {
+    transition: none;
+  }
+}

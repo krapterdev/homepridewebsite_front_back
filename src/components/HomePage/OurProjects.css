@@ -1,0 +1,363 @@
+/* ==========================================================================
+   06. PROJECT
+   ========================================================================== */
+
+/* ----- Desktop ----- */
+
+/* Project heading & typing cursor */
+.gtp-section {
+    width: 100%;
+    background: #fff;
+    padding: 48px 0 70px;
+    overflow: hidden;
+    font-family: Arial, Helvetica, sans-serif;
+}
+
+.gtp-heading {
+    text-align: center;
+    font-size: clamp(32px, 3.5vw, 54px);
+    font-weight: 400;
+    color: #050505;
+    line-height: 1.3;
+    margin: 0 0 55px;
+}
+
+.gtp-heading-red {
+    color: #ff0808;
+    font-weight: 700;
+    white-space: pre;
+}
+
+.gtp-cursor {
+    display: inline-block;
+    height: .95em;
+    width: 3px;
+    background: #ff0808;
+    vertical-align: -.08em;
+    margin-left: 2px;
+    animation: gtpBlink .7s steps(1) infinite;
+}
+
+@keyframes gtpBlink {
+    50% {
+        opacity: 0;
+    }
+}
+
+/* Slider */
+.gtp-slider-wrapper {
+    position: relative;
+    width: 100%;
+    padding: 0 12px;
+}
+
+.gtp-slider-track {
+    display: flex;
+    gap: 14px;
+    width: 100%;
+    overflow-x: auto;
+    scroll-behavior: auto;
+    scrollbar-width: none;
+    cursor: grab;
+    user-select: none;
+    -webkit-overflow-scrolling: touch;
+    touch-action: pan-y;
+}
+
+.gtp-slider-track::-webkit-scrollbar {
+    display: none;
+}
+
+.gtp-slider-track.gtp-dragging {
+    cursor: grabbing;
+}
+
+.gtp-card {
+    position: relative;
+    flex: 0 0 calc((100% - 42px) / 4);
+    height: 250px;
+    overflow: hidden;
+    border-radius: 8px;
+    background: #e9e9e9;
+    cursor: pointer;
+}
+
+.gtp-card-img {
+    width: 100%;
+    height: 100%;
+    object-fit: fill;
+    display: block;
+    pointer-events: none;
+    transition: transform .45s ease;
+}
+
+.gtp-card:hover .gtp-card-img {
+    transform: scale(1.04);
+}
+
+.gtp-card::after {
+    content: "";
+    position: absolute;
+    inset: 35% 0 0;
+    background: linear-gradient(to bottom, transparent 0%, rgba(0, 0, 0, .48) 40%, rgba(0, 0, 0, .92) 78%, #000 100%);
+    pointer-events: none;
+}
+
+.gtp-card-title {
+    position: absolute;
+    z-index: 2;
+    left: 10px;
+    right: 10px;
+    bottom: 35px;
+    margin: 0;
+    color: #fff;
+    font-size: clamp(17px, 1.55vw, 28px);
+    font-weight: 400;
+    text-align: center;
+    line-height: 1.35;
+    pointer-events: none;
+}
+
+/* Dots */
+.gtp-dots {
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    gap: 8px;
+    margin-top: 22px;
+}
+
+.gtp-dot {
+    width: 8px;
+    height: 8px;
+    flex-shrink: 0;
+    border: none;
+    padding: 0;
+    border-radius: 20px;
+    background: #d0d0d0;
+    cursor: pointer;
+    transition: .25s;
+}
+
+.gtp-dot.gtp-dot-active {
+    width: 23px;
+    background: #ff0808;
+}
+
+/* Full-screen gallery */
+#gtp-gallery {
+    position: fixed !important;
+    top: 0;
+    right: 0;
+    bottom: 0;
+    left: 0;
+    inset: 0;
+    z-index: 2147483000;
+    display: none;
+    align-items: center;
+    justify-content: center;
+    background: rgba(0, 0, 0, .94);
+    padding: 55px 65px;
+    box-sizing: border-box;
+}
+
+#gtp-gallery.gtp-gallery-open {
+    display: flex !important;
+    visibility: visible !important;
+    opacity: 1 !important;
+    pointer-events: auto !important;
+}
+
+#gtp-gallery .gtp-gallery-content {
+    position: relative;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    width: 100%;
+    height: 100%;
+    min-width: 0;
+    min-height: 0;
+}
+
+#gtp-gallery .gtp-gallery-image {
+    display: block;
+    width: auto;
+    height: auto;
+    max-width: 100%;
+    max-height: calc(100% - 55px);
+    object-fit: contain;
+    border-radius: 5px;
+    user-select: none;
+    -webkit-user-drag: none;
+}
+
+#gtp-gallery .gtp-gallery-caption {
+    color: #fff;
+    text-align: center;
+    font-size: 18px;
+    margin-top: 14px;
+}
+
+#gtp-gallery .gtp-gallery-close,
+#gtp-gallery .gtp-gallery-prev,
+#gtp-gallery .gtp-gallery-next {
+    position: absolute;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    border: none;
+    color: #fff;
+    background: rgba(255, 255, 255, .13);
+    cursor: pointer;
+    transition: background .2s;
+}
+
+#gtp-gallery .gtp-gallery-close:hover,
+#gtp-gallery .gtp-gallery-prev:hover,
+#gtp-gallery .gtp-gallery-next:hover {
+    background: #ff0808;
+}
+
+#gtp-gallery .gtp-gallery-close {
+    top: 18px;
+    right: 24px;
+    width: 45px;
+    height: 45px;
+    border-radius: 50%;
+    font-size: 32px;
+    z-index: 5;
+}
+
+#gtp-gallery .gtp-gallery-prev,
+#gtp-gallery .gtp-gallery-next {
+    top: 50%;
+    transform: translateY(-50%);
+    width: 46px;
+    height: 56px;
+    border-radius: 8px;
+    font-size: 36px;
+    z-index: 5;
+}
+
+#gtp-gallery .gtp-gallery-prev {
+    left: 12px;
+}
+
+#gtp-gallery .gtp-gallery-next {
+    right: 12px;
+}
+
+#gtp-gallery .gtp-gallery-counter {
+    position: absolute;
+    top: 24px;
+    left: 50%;
+    transform: translateX(-50%);
+    color: #fff;
+    font-size: 15px;
+    z-index: 5;
+}
+
+body.gtp-gallery-active {
+    overflow: hidden !important;
+}
+
+/* ----- Tablet ----- */
+
+@media (max-width: 991px) {
+    .gtp-section {
+        padding: 40px 0 55px;
+    }
+
+    .gtp-heading {
+        margin-bottom: 38px;
+    }
+
+    .gtp-card {
+        flex-basis: calc((100% - 14px) / 2);
+        height: 300px;
+    }
+
+    .gtp-card-title {
+        font-size: 22px;
+        bottom: 27px;
+    }
+}
+
+/* ----- Mobile ----- */
+
+@media (max-width: 575px) {
+    .gtp-section {
+        padding: 35px 0 45px;
+    }
+
+    .gtp-heading {
+        font-size: 30px;
+        padding: 0 10px;
+        margin-bottom: 30px;
+    }
+
+    .gtp-slider-wrapper {
+        padding: 0 10px;
+    }
+
+    .gtp-slider-track {
+        gap: 12px;
+    }
+
+    .gtp-card {
+        flex-basis: 100%;
+        height: 200px;
+    }
+
+    .gtp-card-title {
+        font-size: 23px;
+        bottom: 25px;
+    }
+
+    #gtp-gallery {
+        padding: 55px 12px 25px;
+    }
+
+    #gtp-gallery .gtp-gallery-prev,
+    #gtp-gallery .gtp-gallery-next {
+        width: 35px;
+        height: 45px;
+        font-size: 27px;
+        background: rgba(0, 0, 0, .55);
+    }
+
+    #gtp-gallery .gtp-gallery-prev {
+        left: 5px;
+    }
+
+    #gtp-gallery .gtp-gallery-next {
+        right: 5px;
+    }
+
+    #gtp-gallery .gtp-gallery-close {
+        top: 10px;
+        right: 10px;
+    }
+
+    #gtp-gallery .gtp-gallery-image {
+        max-width: 100%;
+        max-height: calc(100% - 45px);
+    }
+
+    #gtp-gallery .gtp-gallery-caption {
+        font-size: 15px;
+    }
+}
+
+/* ----- Accessibility — reduced motion ----- */
+
+@media (prefers-reduced-motion: reduce) {
+    .gtp-cursor {
+        animation: none;
+    }
+
+    .gtp-card-img {
+        transition: none;
+    }
+}

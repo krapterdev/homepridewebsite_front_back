@@ -1,0 +1,139 @@
+/* ==============================================
+   HOME PRIDE - GLOBAL BUTTON DESIGN SYSTEM
+   Uses the tokens from variables.css.
+============================================== */
+
+/* BASE BUTTON */
+.hp-button {
+  --hp-btn-bg: var(--color-white);
+  --hp-btn-text: var(--button-white-text);
+  --hp-btn-shadow: var(--shadow-none);
+  --hp-btn-hover-transform: scale(var(--button-hover-scale));
+  --hp-btn-hover-filter: none;
+
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  box-sizing: border-box;
+
+  width: auto;
+  max-width: var(--width-full);
+  min-height: var(--button-height);
+  padding: var(--button-padding);
+
+  border: 0;
+  /* border-radius: var(--button-radius); */
+
+  background: var(--hp-btn-bg);
+  color: var(--hp-btn-text);
+  box-shadow: var(--hp-btn-shadow);
+
+  font-family: var(--button-font-family);
+  font-size: var(--button-font-size);
+  /* font-weight: var(--button-font-weight); */
+  font-weight: 400;
+  line-height: var(--line-height-heading);
+  text-align: center;
+  text-decoration: none;
+
+  cursor: pointer;
+  transform-origin: center;
+  transition:
+    transform var(--transition-normal),
+    background-color var(--transition-normal),
+    color var(--transition-normal),
+    filter var(--transition-normal),
+    box-shadow var(--transition-normal);
+}
+
+/* ALL VARIANTS USE BASE HOVER; SIGNATURE OVERRIDES ONLY THE TRANSFORM */
+.hp-button:hover:not(:disabled):not([aria-disabled="true"]) {
+  transform: var(--hp-btn-hover-transform);
+  filter: var(--hp-btn-hover-filter);
+  color: var(--hp-btn-text);
+}
+
+.hp-button:focus-visible {
+  outline: 3px solid var(--color-text);
+  outline-offset: var(--spacing-xs);
+}
+
+.hp-button:disabled,
+.hp-button[aria-disabled="true"] {
+  opacity: .55;
+  cursor: not-allowed;
+  transform: none;
+  filter: none;
+}
+
+/* COLOR VARIANTS: White, Black, Red */
+.hp-button--white {
+  --hp-btn-bg: var(--color-white);
+  --hp-btn-text: var(--button-white-text);
+}
+
+.hp-button--black {
+  --hp-btn-bg: var(--button-secondary-bg);
+  --hp-btn-text: var(--button-secondary-text);
+  --hp-btn-hover-filter: brightness(.88);
+}
+
+.hp-button--red {
+  --hp-btn-bg: var(--button-primary-bg);
+  --hp-btn-text: var(--button-primary-text);
+  --hp-btn-hover-filter: brightness(.88);
+}
+
+/* SIGNATURE CTA: Red background + yellow offset shadow
+   Hover = translateY(-3px), not scale. */
+.hp-yellow-red-button {
+  --hp-btn-bg: var(--hp-red);
+  --hp-btn-text: var(--hp-white);
+  --hp-btn-shadow: 4px 4px 0 var(--hp-yellow);
+  --hp-btn-hover-transform: translateY(var(--hover-translate-y));
+  --hp-btn-hover-filter: brightness(.88);
+}
+
+/* SIZE VARIANTS */
+.hp-button--large {
+  width: 270px;
+  min-height: 65px;
+  padding: 14px 24px;
+  font-size: var(--font-size-xl);
+}
+
+.hp-button--medium {
+  min-height: 48px;
+  padding: 12px 22px;
+  font-size: var(--font-size-base);
+}
+
+.hp-button--small {
+  min-height: 44px;
+  padding: 10px 17px;
+  font-size: var(--font-size-sm);
+}
+
+.hp-button--full {
+  width: var(--width-full);
+}
+
+/* RESPONSIVE */
+@media (max-width: 480px) {
+  .hp-button--large {
+    width: var(--width-full);
+    min-height: 58px;
+    font-size: 21px;
+  }
+}
+
+/* ACCESSIBILITY */
+@media (prefers-reduced-motion: reduce) {
+  .hp-button {
+    transition: none;
+  }
+
+  .hp-button:hover:not(:disabled):not([aria-disabled="true"]) {
+    transform: none;
+  }
+}

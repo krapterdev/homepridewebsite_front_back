@@ -1,0 +1,344 @@
+/* ===== COMPONENT BASE ===== */
+
+.wall-putty-plaster-pop {
+  width: 100%;
+  max-width: 1472px;
+  margin: 0 auto;
+  background: #fff;
+  color: #252525;
+  /* font-family: 'Lato', Arial, sans-serif;
+  font-size: 16px; */
+  line-height: 1.73;
+  box-sizing: border-box;
+}
+
+.wall-putty-plaster-pop *,
+.wall-putty-plaster-pop *::before,
+.wall-putty-plaster-pop *::after {
+  box-sizing: border-box;
+}
+
+.wall-putty-plaster-pop h1,
+.wall-putty-plaster-pop h2,
+.wall-putty-plaster-pop p,
+.wall-putty-plaster-pop figure {
+  margin: 0;
+}
+
+.wall-putty-plaster-pop h1,
+.wall-putty-plaster-pop h2 {
+  color: #222;
+  font-family: var(--font-primary);
+  font-weight: 300;
+  line-height: 1.28;
+}
+
+.wall-putty-plaster-pop strong {
+  color: #151515;
+  font-weight: 900;
+}
+
+/* ===== SECTION 1: HERO ===== */
+
+.wall-putty-plaster-pop-hero {
+  display: grid;
+  grid-template-columns: minmax(0, .96fr) minmax(0, 1fr);
+  align-items: start;
+  column-gap: 42px;
+  padding: 0 59px;
+  margin-top: 88px;
+}
+
+.wall-putty-plaster-pop-hero-content {
+  min-width: 0;
+  padding-top: 3px;
+}
+
+.wall-putty-plaster-pop-hero h1 {
+  /* font-size: 39px; */
+  margin-bottom: 24px;
+}
+
+.wall-putty-plaster-pop-divider {
+  width: 64px;
+  border-top: 1px dotted #555;
+  margin-bottom: 19px;
+}
+
+.wall-putty-plaster-pop-hero p {
+  margin-bottom: 20px;
+}
+
+.wall-putty-plaster-pop-hero h2 {
+  /* font-size: 32px; */
+  margin: 25px 0 23px;
+}
+
+.wall-putty-plaster-pop-hero-image {
+  min-width: 0;
+}
+
+.wall-putty-plaster-pop-hero-image img {
+  display: block;
+  width: 100%;
+  height: auto;
+  aspect-ratio: 5 / 4;
+  object-fit: cover;
+}
+
+/* ===== SECTION 2: PRODUCT GRID ===== */
+
+.wall-putty-plaster-pop-products {
+  display: grid;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  align-items: start;
+  gap: 32px 53px;
+  padding: 0 29px;
+  margin-top: 72px;
+}
+
+.wall-putty-plaster-pop-product {
+  min-width: 0;
+  text-align: center;
+}
+
+.wall-putty-plaster-pop-product-image {
+  position: relative;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  width: 100%;
+  aspect-ratio: 1 / 1;
+  overflow: hidden;
+  background: #fff;
+  border: 1px solid rgba(0, 0, 0, .14);
+  transition: border-color .35s ease;
+}
+
+.wall-putty-plaster-pop-product-image img {
+  display: block;
+  width: 100%;
+  height: 100%;
+  object-fit: contain;
+}
+
+/* ===== HOVER BORDER ANIMATION ===== */
+
+.wall-putty-plaster-pop-product:hover
+.wall-putty-plaster-pop-product-image,
+.wall-putty-plaster-pop-product:focus-within
+.wall-putty-plaster-pop-product-image {
+  border-color: #111;
+}
+
+/* ===== PRODUCT TITLES ===== */
+
+.wall-putty-plaster-pop-product figcaption {
+  margin-top: 9px;
+  padding: 0 3px;
+  /* font-family: 'Roboto Condensed', 'Arial Narrow', sans-serif;
+  font-size: 13px; */
+  font-weight: 600;
+  line-height: 1.3;
+  color: #222;
+}
+
+/* ===== READ MORE HOVER EFFECT ===== */
+
+.wall-putty-plaster-pop-read-more {
+  position: absolute;
+  bottom: 17px;
+  left: 50%;
+  transform: translate(-50%, 12px);
+
+  padding: 9px 23px;
+  background: #111;
+  color: #fff;
+
+  /* font-family: 'Lato', Arial, sans-serif;
+  font-size: 12px; */
+  font-weight: 700;
+  line-height: 1.35;
+  text-align: center;
+  text-decoration: none;
+  white-space: nowrap;
+
+  opacity: 0;
+  visibility: hidden;
+
+  transition:
+    opacity .35s ease,
+    transform .35s ease,
+    visibility .35s ease;
+}
+
+.wall-putty-plaster-pop-product-image:hover
+.wall-putty-plaster-pop-read-more,
+.wall-putty-plaster-pop-product-image:focus-within
+.wall-putty-plaster-pop-read-more {
+  opacity: 1;
+  visibility: visible;
+  transform: translate(-50%, 0);
+}
+
+.wall-putty-plaster-pop-read-more:focus-visible {
+  outline: 2px solid #111;
+  outline-offset: 3px;
+}
+
+/* ===== SECTION 3: BENEFITS & APPLICATIONS ===== */
+
+.wall-putty-plaster-pop-details {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  column-gap: 25px;
+  padding: 0 59px 115px;
+  margin-top: 176px;
+}
+
+.wall-putty-plaster-pop-details-column {
+  min-width: 0;
+}
+
+.wall-putty-plaster-pop-details h2 {
+  /* font-size: 32px; */
+  margin-bottom: 24px;
+}
+
+.wall-putty-plaster-pop-details p {
+  margin-bottom: 20px;
+}
+
+.wall-putty-plaster-pop-details ol {
+  padding-left: 19px;
+  margin: 0 0 17px;
+}
+
+.wall-putty-plaster-pop-details li {
+  line-height: 1.78;
+}
+
+/* ===== TABLET RESPONSIVE ===== */
+
+@media (max-width: 1100px) {
+  .wall-putty-plaster-pop-hero {
+    padding: 0 38px;
+    column-gap: 28px;
+    margin-top: 65px;
+  }
+
+  .wall-putty-plaster-pop-products {
+    padding: 0 25px;
+    column-gap: 25px;
+    margin-top: 64px;
+  }
+
+  .wall-putty-plaster-pop-details {
+    padding: 0 40px 85px;
+    margin-top: 115px;
+  }
+}
+
+@media (max-width: 800px) {
+  .wall-putty-plaster-pop-hero {
+    grid-template-columns: 1fr;
+    row-gap: 25px;
+    margin-top: 40px;
+  }
+
+  .wall-putty-plaster-pop-hero-image img {
+    max-height: 520px;
+  }
+
+  .wall-putty-plaster-pop-products {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 28px 20px;
+    margin-top: 49px;
+  }
+
+  .wall-putty-plaster-pop-details {
+    grid-template-columns: 1fr;
+    gap: 34px;
+    margin-top: 78px;
+  }
+}
+
+/* ===== MOBILE RESPONSIVE ===== */
+
+@media (max-width: 540px) {
+  .wall-putty-plaster-pop {
+    /* font-size: 14px; */
+    line-height: 1.65;
+  }
+
+  .wall-putty-plaster-pop-hero {
+    padding: 0 20px;
+    margin-top: 27px;
+  }
+
+  .wall-putty-plaster-pop-hero h1 {
+    /* font-size: 32px; */
+    margin-bottom: 18px;
+  }
+
+  .wall-putty-plaster-pop-hero h2 {
+    /* font-size: 27px; */
+    margin: 19px 0 15px;
+  }
+
+  .wall-putty-plaster-pop-hero p {
+    margin-bottom: 15px;
+  }
+
+  .wall-putty-plaster-pop-products {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 27px 13px;
+    margin-top: 38px;
+    padding: 0 15px;
+  }
+
+  .wall-putty-plaster-pop-product figcaption {
+    /* font-size: 12px; */
+    margin-top: 7px;
+  }
+
+  .wall-putty-plaster-pop-read-more {
+    bottom: 10px;
+    padding: 7px 13px;
+    /* font-size: 11px; */
+  }
+
+  .wall-putty-plaster-pop-details {
+    padding: 0 20px 60px;
+    margin-top: 74px;
+    gap: 28px;
+  }
+
+  .wall-putty-plaster-pop-details h2 {
+    /* font-size: 26px; */
+    margin-bottom: 15px;
+  }
+
+  .wall-putty-plaster-pop-details p {
+    margin-bottom: 14px;
+  }
+}
+
+/* ===== TOUCH DEVICES ===== */
+
+@media (hover: none) {
+  .wall-putty-plaster-pop-read-more {
+    opacity: 1;
+    visibility: visible;
+    transform: translate(-50%, 0);
+  }
+}
+
+/* ===== REDUCED MOTION ===== */
+
+@media (prefers-reduced-motion: reduce) {
+  .wall-putty-plaster-pop-product-image,
+  .wall-putty-plaster-pop-read-more {
+    transition: none;
+  }
+}

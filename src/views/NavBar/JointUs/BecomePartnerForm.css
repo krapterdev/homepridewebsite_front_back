@@ -1,0 +1,543 @@
+/* =========================================
+   COMPONENT BASE
+========================================= */
+
+.become-partner-form {
+    width: 100%;
+    max-width: 1480px;
+    margin: 0 auto;
+    padding: 135px 42px 145px;
+    background: #fff;
+    color: #252525;
+    line-height: 1.75;
+
+    box-sizing: border-box;
+}
+
+.become-partner-form *,
+.become-partner-form *::before,
+.become-partner-form *::after {
+    box-sizing: border-box;
+}
+
+.become-partner-form h1,
+.become-partner-form h2,
+.become-partner-form p,
+.become-partner-form ol {
+    margin: 0;
+}
+
+.become-partner-form h1,
+.become-partner-form h2 {
+    font-family: var(--font-primary);
+    /* font-weight: 300; */
+    color: #222;
+    line-height: 1.28;
+}
+
+.become-partner-form p {
+    margin-bottom: 21px;
+}
+
+.become-partner-form strong {
+    color: #111;
+    font-weight: 600;
+}
+
+
+/* =========================================
+   COMMON DOTTED DIVIDER
+========================================= */
+
+.become-partner-form-divider {
+    width: 62px;
+    border-top: 1px dotted #555;
+    margin: 23px 0 43px;
+}
+
+
+/* =========================================
+   SECTION 1 - INTRODUCTION
+========================================= */
+
+.become-partner-form-intro {
+    width: 100%;
+}
+
+.become-partner-form-kicker {
+    display: block;
+    margin-bottom: 5px;
+
+    color: #ed1b24;
+    /* font-family: 'Roboto Condensed', sans-serif;
+  font-size: 12px; */
+    font-weight: 700;
+    line-height: 1.4;
+}
+
+.become-partner-form-intro h1 {
+    margin: 0;
+}
+
+.become-partner-form-intro p {
+    max-width: 100%;
+}
+
+.become-partner-form-intro p:last-child {
+    margin-bottom: 0;
+}
+
+
+/* =========================================
+   SECTION 2 - FORM + IMAGE
+========================================= */
+
+.become-partner-form-join {
+    display: grid;
+    grid-template-columns: minmax(0, 1.05fr) minmax(0, .95fr);
+    column-gap: 72px;
+    align-items: center;
+
+    margin-top: 70px;
+}
+
+
+/* ===== FORM CONTAINER ===== */
+
+.become-partner-form-fields {
+    display: flex;
+    flex-direction: column;
+    align-items: stretch;
+
+    width: 100%;
+    min-width: 0;
+    gap: 18px;
+}
+
+
+/* ===== FORM INPUTS ===== */
+
+.become-partner-form-fields input {
+    display: block;
+
+    width: 100%;
+    min-width: 0;
+    height: 39px;
+
+    padding: 0 14px;
+
+    /* background: #181722; */
+    border: 1px solid #181722;
+    border-radius: 6px;
+
+    /* color: #000000; */
+
+    /* font-family: 'Lato', Arial, sans-serif;
+  font-size: 13px; */
+    font-weight: 400;
+
+    outline: none;
+    box-shadow: none;
+    appearance: none;
+
+    transition:
+        border-color .3s ease,
+        box-shadow .3s ease,
+        background-color .3s ease;
+}
+
+
+/* ===== INPUT PLACEHOLDERS ===== */
+
+.become-partner-form-fields input::placeholder {
+    color: #676767;
+    opacity: 1;
+}
+
+
+/* ===== INPUT FOCUS ===== */
+
+.become-partner-form-fields input:focus {
+    border-color: #ed1b24;
+    box-shadow: 0 0 0 2px rgba(237, 27, 36, .12);
+}
+
+
+/* ===== TWO-COLUMN INPUT ROWS ===== */
+
+.become-partner-form-field-row {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 16px;
+    width: 100%;
+}
+
+
+/* ===== JOIN US BUTTON ===== */
+
+.become-partner-form-submit {
+    align-self: flex-end;
+
+    display: flex;
+    align-items: center;
+    justify-content: center;
+
+    width: 137px;
+    min-height: 39px;
+
+    margin-top: 0;
+    padding: 7px 20px;
+
+    background: #ffff00;
+    border: 1px solid #555;
+    border-radius: 50px;
+
+    color: #111;
+
+    /* font-family: 'Lato', Arial, sans-serif;
+  font-size: 14px; */
+    font-weight: 400;
+
+    cursor: pointer;
+
+    transition:
+        background-color .3s ease,
+        border-color .3s ease,
+        transform .3s ease,
+        box-shadow .3s ease;
+}
+
+.become-partner-form-submit:hover {
+    background: #f9f9f9;
+    border-color: #111;
+    /* transform: translateY(-2px); */
+    box-shadow: 0 4px 12px rgba(0, 0, 0, .10);
+}
+
+.become-partner-form-submit:active {
+    transform: translateY(0);
+}
+
+.become-partner-form-submit:focus-visible {
+    outline: 2px solid #111;
+    outline-offset: 3px;
+}
+
+
+/* =========================================
+   SECTION 2 - SIDE IMAGE
+========================================= */
+
+.become-partner-form-image {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+
+    width: 100%;
+    min-width: 0;
+}
+
+.become-partner-form-image img {
+    display: block;
+
+    width: 100%;
+    max-width: 610px;
+    height: auto;
+
+    object-fit: contain;
+    object-position: center;
+}
+
+
+/* =========================================
+   SECTION 3 - OFFER & BENEFITS
+========================================= */
+
+.become-partner-form-info-grid {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    column-gap: 42px;
+    align-items: start;
+
+    padding: 0 14px;
+    margin-top: 142px;
+}
+
+.become-partner-form-info-column {
+    min-width: 0;
+}
+
+.become-partner-form-info-column h2 {
+    margin-bottom: 0;
+}
+
+.become-partner-form-info-column .become-partner-form-divider {
+    margin: 26px 0 20px;
+}
+
+.become-partner-form-info-column p {
+    margin-bottom: 20px;
+}
+
+
+/* ===== NUMBERED LISTS ===== */
+
+.become-partner-form-info-column ol {
+    padding-left: 19px;
+    margin: 0 0 19px;
+}
+
+.become-partner-form-info-column li {
+    padding-left: 0;
+    margin: 0;
+    line-height: 1.8;
+}
+
+
+/* =========================================
+   SECTION 4 - PRODUCTS & ELIGIBILITY
+========================================= */
+
+.become-partner-form-second-grid {
+    margin-top: 139px;
+}
+
+.become-partner-form-applicants {
+    margin-bottom: 0 !important;
+}
+
+.become-partner-form-applicants ol {
+    padding-left: 39px;
+    margin-top: 19px;
+    margin-bottom: 0;
+}
+
+.become-partner-form-applicants+p {
+    margin-left: 15px;
+}
+
+
+/* =========================================
+   SECTION 5 - PARTNERSHIP COMMITMENT
+========================================= */
+
+.become-partner-form-commitment {
+    padding: 0 14px;
+    margin-top: 39px;
+}
+
+.become-partner-form-commitment h2 {
+    /* font-size: 30px; */
+    margin-bottom: 23px;
+}
+
+.become-partner-form-commitment p {
+    margin-bottom: 0;
+}
+
+
+/* =========================================
+   LAPTOP RESPONSIVE
+========================================= */
+
+@media (max-width: 1200px) {
+
+    .become-partner-form {
+        padding: 100px 35px 100px;
+        /* font-size: 14px; */
+    }
+
+    .become-partner-form-join {
+        column-gap: 45px;
+        margin-top: 60px;
+    }
+
+    .become-partner-form-info-grid {
+        column-gap: 35px;
+        margin-top: 110px;
+    }
+
+    .become-partner-form-second-grid {
+        margin-top: 110px;
+    }
+
+}
+
+
+/* =========================================
+   TABLET RESPONSIVE
+========================================= */
+
+@media (max-width: 900px) {
+
+    .become-partner-form {
+        padding: 65px 28px 85px;
+    }
+
+    .become-partner-form-join {
+        column-gap: 28px;
+        margin-top: 48px;
+    }
+
+    .become-partner-form-fields {
+        gap: 13px;
+    }
+
+    .become-partner-form-fields input {
+        height: 39px;
+        /* font-size: 12px; */
+        padding: 0 10px;
+    }
+
+    .become-partner-form-field-row {
+        gap: 10px;
+    }
+
+    .become-partner-form-info-grid {
+        column-gap: 26px;
+        margin-top: 85px;
+    }
+
+    .become-partner-form-second-grid {
+        margin-top: 95px;
+    }
+
+    .become-partner-form-commitment {
+        margin-top: 40px;
+    }
+
+}
+
+
+/* =========================================
+   MOBILE RESPONSIVE
+========================================= */
+
+@media (max-width: 650px) {
+
+    .become-partner-form {
+        padding: 35px 20px 65px;
+        /* font-size: 14px; */
+        line-height: 1.7;
+    }
+
+    .become-partner-form-divider {
+        margin: 18px 0 26px;
+    }
+
+    .become-partner-form p {
+        margin-bottom: 16px;
+    }
+
+
+    /* ===== FORM + IMAGE MOBILE ===== */
+
+    .become-partner-form-join {
+        grid-template-columns: minmax(0, 1fr);
+        gap: 25px;
+        margin-top: 40px;
+    }
+
+    .become-partner-form-fields {
+        gap: 13px;
+    }
+
+    .become-partner-form-fields input {
+        height: 42px;
+        padding: 0 12px;
+        /* font-size: 13px; */
+    }
+
+    .become-partner-form-field-row {
+        gap: 12px;
+    }
+
+    .become-partner-form-submit {
+        width: 120px;
+        min-height: 39px;
+    }
+
+    .become-partner-form-image {
+        margin-top: 10px;
+    }
+
+    .become-partner-form-image img {
+        max-width: 500px;
+    }
+
+
+    /* ===== CONTENT MOBILE ===== */
+
+    .become-partner-form-info-grid {
+        grid-template-columns: minmax(0, 1fr);
+        gap: 35px;
+
+        padding: 0;
+        margin-top: 70px;
+    }
+
+    .become-partner-form-info-column .become-partner-form-divider {
+        margin: 18px 0 17px;
+    }
+
+    .become-partner-form-info-column p {
+        margin-bottom: 16px;
+    }
+
+    .become-partner-form-second-grid {
+        margin-top: 65px;
+    }
+
+    .become-partner-form-applicants ol {
+        padding-left: 24px;
+    }
+
+
+    /* ===== COMMITMENT MOBILE ===== */
+
+    .become-partner-form-commitment {
+        padding: 0;
+        margin-top: 42px;
+    }
+
+    .become-partner-form-commitment h2 {
+        /* font-size: 26px; */
+        margin-bottom: 16px;
+    }
+
+}
+
+
+/* =========================================
+   EXTRA SMALL MOBILE
+========================================= */
+
+@media (max-width: 360px) {
+
+    .become-partner-form {
+        padding: 25px 15px 50px;
+    }
+
+    .become-partner-form-field-row {
+        grid-template-columns: 1fr;
+    }
+
+    .become-partner-form-submit {
+        width: 115px;
+    }
+
+}
+
+
+/* =========================================
+   REDUCED MOTION
+========================================= */
+
+@media (prefers-reduced-motion: reduce) {
+
+    .become-partner-form-fields input,
+    .become-partner-form-submit {
+        transition: none;
+    }
+
+}

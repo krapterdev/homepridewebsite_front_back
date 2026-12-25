@@ -1,0 +1,79 @@
+ /* ==========================================================================
+   12. VIDEO
+   ========================================================================== */
+
+/* ----- Desktop ----- */
+
+/* Video section & heading */
+.hp-video-section {
+    width: 100%;
+    padding-top: 20px;
+    background: #ff0808;
+}
+
+.hp-video-heading {
+    padding: 48px 30px 14px;
+    color: #fff;
+}
+
+.hp-video-heading .hp-label {
+    display: block;
+    font-size: 14px;
+    font-weight: 600;
+    margin-bottom: 10px;
+}
+
+.hp-video-heading h2 {
+    font-size: 30px;
+    line-height: 1.3;
+    font-weight: 600;
+}
+
+.hp-heading-line {
+    width: 45px;
+    height: 1px;
+    background: rgba(255, 255, 255, 0.7);
+    margin-top: 15px;
+}
+
+/* YouTube Banner */
+.hp-video-banner {
+    position: relative;
+    width: 100%;
+    aspect-ratio: 16 / 6.4;
+    overflow: hidden;
+    background: #222;
+}
+
+.hp-video-banner iframe {
+    width: 100%;
+    height: 100%;
+    border: 0;
+    display: block;
+}
+
+/* ----- Mobile ----- */
+
+@media (max-width: 768px) {
+    .hp-video-heading {
+        padding: 30px 20px 15px;
+    }
+
+    .hp-video-heading h2 {
+        font-size: 23px;
+    }
+
+    .hp-video-banner {
+        aspect-ratio: 16 / 9;
+    }
+}
+
+@media (max-width: 480px) {
+    .hp-video-heading h2 {
+        font-size: 20px;
+    }
+
+    .hp-video-heading .hp-label {
+        font-size: 12px;
+    }
+}

@@ -1,0 +1,364 @@
+/* ===== COMPONENT BASE ===== */
+
+.tile-spacers-adhesive-grout-trowels-tools {
+  width: 100%;
+  max-width: 1900px;
+  margin: 0 auto;
+  background: #fff;
+  color: #252525;
+  /* font-family: 'Lato', Arial, sans-serif;
+  font-size: 16px; */
+  line-height: 1.75;
+  box-sizing: border-box;
+}
+
+.tile-spacers-adhesive-grout-trowels-tools *,
+.tile-spacers-adhesive-grout-trowels-tools *::before,
+.tile-spacers-adhesive-grout-trowels-tools *::after {
+  box-sizing: border-box;
+}
+
+.tile-spacers-adhesive-grout-trowels-tools h1,
+.tile-spacers-adhesive-grout-trowels-tools h2,
+.tile-spacers-adhesive-grout-trowels-tools p,
+.tile-spacers-adhesive-grout-trowels-tools figure {
+  margin: 0;
+}
+
+.tile-spacers-adhesive-grout-trowels-tools h1,
+.tile-spacers-adhesive-grout-trowels-tools h2 {
+  font-family:var(--font-primary);
+  font-weight: 300;
+  line-height: 1.25;
+  color: #222;
+}
+
+.tile-spacers-adhesive-grout-trowels-tools strong {
+  color: #111;
+  font-weight: 900;
+}
+
+/* ===== SECTION 1: HERO ===== */
+
+.tile-spacers-adhesive-grout-trowels-tools .tsagt-hero {
+  max-width: 1400px;
+  display: grid;
+  grid-template-columns: minmax(0, 0.95fr) minmax(0, 1fr);
+  gap: 55px;
+  align-items: start;
+  margin: 0 auto;
+  padding: 118px 30px 0;
+}
+
+.tile-spacers-adhesive-grout-trowels-tools .tsagt-hero-content {
+  min-width: 0;
+  padding-top: 0;
+}
+
+.tile-spacers-adhesive-grout-trowels-tools .tsagt-hero h1 {
+  /* font-size: 42px; */
+  margin-bottom: 26px;
+}
+
+.tile-spacers-adhesive-grout-trowels-tools .tsagt-divider {
+  width: 66px;
+  border-top: 1px dotted #4d4d4d;
+  margin-bottom: 20px;
+}
+
+.tile-spacers-adhesive-grout-trowels-tools .tsagt-hero p {
+  margin-bottom: 22px;
+}
+
+.tile-spacers-adhesive-grout-trowels-tools .tsagt-hero h2 {
+  /* font-size: 35px; */
+  margin: 26px 0 25px;
+}
+
+.tile-spacers-adhesive-grout-trowels-tools .tsagt-hero-image {
+  min-width: 0;
+}
+
+.tile-spacers-adhesive-grout-trowels-tools .tsagt-hero-image img {
+  display: block;
+  width: 100%;
+  aspect-ratio: 5 / 4;
+  height: auto;
+  object-fit: cover;
+}
+
+/* ===== SECTION 2: PRODUCTS ===== */
+
+.tile-spacers-adhesive-grout-trowels-tools .tsagt-products {
+  display: grid;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  align-items: start;
+  column-gap: 65px;
+  row-gap: 35px;
+  padding: 0 40px;
+  margin-top: 110px;
+}
+
+.tile-spacers-adhesive-grout-trowels-tools .tsagt-product {
+  min-width: 0;
+  text-align: center;
+}
+
+.tile-spacers-adhesive-grout-trowels-tools .tsagt-product-image {
+  width: 100%;
+  aspect-ratio: 1 / 1;
+  position: relative;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  overflow: hidden;
+  border: 1px solid rgba(0, 0, 0, 0.15);
+  background: #fff;
+  transition: border-color 0.35s ease;
+}
+
+.tile-spacers-adhesive-grout-trowels-tools .tsagt-product-image img {
+  display: block;
+  width: 100%;
+  height: 100%;
+  object-fit: contain;
+}
+
+/* ===== DARK BORDER HOVER ===== */
+
+.tile-spacers-adhesive-grout-trowels-tools
+.tsagt-product:hover .tsagt-product-image,
+.tile-spacers-adhesive-grout-trowels-tools
+.tsagt-product:focus-within .tsagt-product-image {
+  border-color: #111;
+}
+
+/* ===== PRODUCT TITLES ===== */
+
+.tile-spacers-adhesive-grout-trowels-tools .tsagt-product figcaption {
+  margin-top: 9px;
+  min-height: 2.6em;
+  padding: 0 4px;
+  /* font-family: 'Roboto Condensed', 'Arial Narrow', sans-serif;
+  font-size: 14px; */
+  font-weight: 600;
+  line-height: 1.3;
+  color: #222;
+}
+
+/* ===== READ MORE BUTTON ===== */
+
+.tile-spacers-adhesive-grout-trowels-tools .tsagt-read-more {
+  position: absolute;
+  bottom: 18px;
+  left: 50%;
+  transform: translate(-50%, 12px);
+
+  display: inline-block;
+  padding: 10px 24px;
+
+  background: #111;
+  color: #fff;
+  /* font-family: 'Lato', Arial, sans-serif;
+  font-size: 12px; */
+  line-height: 1.3;
+  font-weight: 700;
+  text-align: center;
+  text-decoration: none;
+  white-space: nowrap;
+
+  opacity: 0;
+  visibility: hidden;
+
+  transition:
+    opacity 0.35s ease,
+    transform 0.35s ease,
+    visibility 0.35s ease;
+}
+
+/* ===== READ MORE HOVER ANIMATION ===== */
+
+.tile-spacers-adhesive-grout-trowels-tools
+.tsagt-product-image:hover .tsagt-read-more,
+.tile-spacers-adhesive-grout-trowels-tools
+.tsagt-product-image:focus-within .tsagt-read-more {
+  opacity: 1;
+  visibility: visible;
+  transform: translate(-50%, 0);
+}
+
+.tile-spacers-adhesive-grout-trowels-tools
+.tsagt-read-more:focus-visible {
+  outline: 2px solid #111;
+  outline-offset: 3px;
+}
+
+/* ===== SECTION 3: BENEFITS & APPLICATIONS ===== */
+
+.tile-spacers-adhesive-grout-trowels-tools .tsagt-details {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  column-gap: 50px;
+  padding: 0 80px 140px;
+  margin-top: 190px;
+}
+
+.tile-spacers-adhesive-grout-trowels-tools .tsagt-details-column {
+  min-width: 0;
+}
+
+.tile-spacers-adhesive-grout-trowels-tools .tsagt-details h2 {
+  /* font-size: 39px; */
+  margin-bottom: 24px;
+}
+
+.tile-spacers-adhesive-grout-trowels-tools .tsagt-details p {
+  margin-bottom: 23px;
+}
+
+.tile-spacers-adhesive-grout-trowels-tools .tsagt-details ol {
+  padding-left: 20px;
+  margin: 0 0 22px;
+}
+
+.tile-spacers-adhesive-grout-trowels-tools .tsagt-details li {
+  line-height: 1.75;
+}
+
+/* ===== LAPTOP RESPONSIVE ===== */
+
+@media (max-width: 1450px) {
+  .tile-spacers-adhesive-grout-trowels-tools .tsagt-hero {
+    max-width: 1250px;
+    padding-top: 75px;
+    gap: 38px;
+  }
+
+  .tile-spacers-adhesive-grout-trowels-tools .tsagt-products {
+    column-gap: 40px;
+    margin-top: 80px;
+  }
+
+  .tile-spacers-adhesive-grout-trowels-tools .tsagt-details {
+    margin-top: 150px;
+    padding: 0 60px 100px;
+  }
+ 
+}
+
+/* ===== TABLET RESPONSIVE ===== */
+
+@media (max-width: 900px) {
+  .tile-spacers-adhesive-grout-trowels-tools .tsagt-hero {
+    grid-template-columns: 1fr;
+    gap: 25px;
+    padding: 40px 30px 0;
+  }
+
+  .tile-spacers-adhesive-grout-trowels-tools .tsagt-hero-image img {
+    max-height: 520px;
+  }
+
+  .tile-spacers-adhesive-grout-trowels-tools .tsagt-products {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 32px 22px;
+    padding: 0 30px;
+    margin-top: 55px;
+  }
+
+  .tile-spacers-adhesive-grout-trowels-tools .tsagt-details {
+    grid-template-columns: 1fr;
+    gap: 34px;
+    padding: 0 35px 65px;
+    margin-top: 95px;
+  }
+}
+
+/* ===== MOBILE RESPONSIVE ===== */
+
+@media (max-width: 540px) {
+  .tile-spacers-adhesive-grout-trowels-tools {
+    /* font-size: 14px; */
+    line-height: 1.65;
+  }
+
+  .tile-spacers-adhesive-grout-trowels-tools .tsagt-hero {
+    padding: 26px 20px 0;
+    gap: 20px;
+  }
+
+  .tile-spacers-adhesive-grout-trowels-tools .tsagt-hero h1 {
+    /* font-size: 33px; */
+    margin-bottom: 18px;
+  }
+
+  .tile-spacers-adhesive-grout-trowels-tools .tsagt-hero h2 {
+    /* font-size: 27px; */
+    margin: 20px 0 16px;
+  }
+
+  .tile-spacers-adhesive-grout-trowels-tools .tsagt-hero p {
+    margin-bottom: 15px;
+  }
+
+  .tile-spacers-adhesive-grout-trowels-tools .tsagt-products {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 24px 13px;
+    padding: 0 15px;
+    margin-top: 38px;
+  }
+
+  .tile-spacers-adhesive-grout-trowels-tools .tsagt-product figcaption {
+    margin-top: 7px;
+    /* font-size: 12px; */
+  }
+
+  .tile-spacers-adhesive-grout-trowels-tools .tsagt-read-more {
+    padding: 7px 12px;
+    bottom: 10px;
+    /* font-size: 11px; */
+  }
+
+  .tile-spacers-adhesive-grout-trowels-tools .tsagt-details {
+    padding: 0 20px 55px;
+    margin-top: 65px;
+    gap: 27px;
+  }
+
+  .tile-spacers-adhesive-grout-trowels-tools .tsagt-details h2 {
+    /* font-size: 27px; */
+    margin-bottom: 16px;
+  }
+
+  .tile-spacers-adhesive-grout-trowels-tools .tsagt-details p {
+    margin-bottom: 15px;
+  }
+}
+
+/* ===== EXTRA SMALL MOBILE ===== */
+
+@media (max-width: 360px) {
+  .tile-spacers-adhesive-grout-trowels-tools .tsagt-products {
+    grid-template-columns: 1fr;
+    padding: 0 25px;
+  }
+}
+
+/* ===== TOUCH DEVICES ===== */
+
+@media (hover: none) {
+  .tile-spacers-adhesive-grout-trowels-tools .tsagt-read-more {
+    opacity: 1;
+    visibility: visible;
+    transform: translate(-50%, 0);
+  }
+}
+
+/* ===== REDUCED MOTION ===== */
+
+@media (prefers-reduced-motion: reduce) {
+  .tile-spacers-adhesive-grout-trowels-tools .tsagt-product-image,
+  .tile-spacers-adhesive-grout-trowels-tools .tsagt-read-more {
+    transition: none;
+  }
+}

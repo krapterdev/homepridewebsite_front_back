@@ -1,0 +1,477 @@
+/* =====================================================
+   HOME PRIDE — TILE / STONE ADHESIVE SOLUTION
+   Screenshot-matched, scoped Next.js App Router styles.
+   Uses global variables.css where available.
+===================================================== */
+
+.page {
+  width: 100%;
+  min-width: 0;
+  color: var(--color-text, #111);
+  background: var(--color-white, #fff);
+  font-family: var(--font-body, "Raleway", sans-serif);
+  font-size: var(--font-size-sm, 14px);
+  line-height: var(--line-height-body, 1.7);
+}
+
+.page *,
+.page *::before,
+.page *::after {
+  box-sizing: border-box;
+}
+
+.container {
+  width: min(100% - 80px, 1120px);
+  margin-inline: auto;
+}
+
+.page h1,
+.page h2,
+.page p {
+  margin-top: 0;
+}
+
+.page h1,
+.page h2 {
+  font-family: var(--font-heading, "Abel", sans-serif);
+  font-weight: var(--font-weight-normal, 400);
+  line-height: var(--line-height-heading, 1.3);
+}
+
+.page p {
+  margin-bottom: var(--spacing-md, 16px);
+}
+
+/* 01 — INTRO */
+/* The hero uses a slightly tighter measure to match the reference image margins. */
+.intro .container {
+  width: min(100% - 116px, 1120px);
+}
+
+.intro {
+  padding-block: 30px 46px;
+  background: var(--color-white, #fff);
+}
+
+.introGrid {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
+  align-items: center;
+  gap: clamp(24px, 2.2vw, 34px);
+}
+
+.introImage {
+  position: relative;
+  width: 100%;
+  aspect-ratio: 1 / 1;
+  overflow: hidden;
+  background: var(--color-light-bg, #f9fafb);
+}
+
+.introImage img,
+.roomImage img {
+  object-fit: cover;
+  object-position: center;
+}
+
+.introContent {
+  padding-block: 24px;
+  min-width: 0;
+}
+
+.introContent h1 {
+  margin-bottom: 12px;
+  font-size: clamp(28px, 2.7vw, 35px);
+}
+
+.introContent p {
+  font-size: clamp(12px, 1.05vw, 14px);
+  line-height: 1.9;
+}
+
+.introContent strong {
+  font-weight: var(--font-weight-bold, 700);
+}
+
+.primaryButton,
+.productButton {
+  display: inline-flex;
+  justify-content: center;
+  align-items: center;
+  border: 0;
+  border-radius: 0;
+  color: var(--color-white, #fff);
+  background: var(--color-black, #111);
+  font-family: var(--font-body, "Raleway", sans-serif);
+  font-weight: var(--font-weight-bold, 700);
+  text-decoration: none;
+  text-align: center;
+  cursor: pointer;
+  transition: transform var(--transition-normal, .3s ease), background-color var(--transition-normal, .3s ease);
+}
+
+.primaryButton {
+  position: relative;
+  min-width: 140px;
+  min-height: 43px;
+  padding: 10px 24px;
+  margin-top: 12px;
+  font-size: 11px;
+  box-shadow: 4px 4px 0 #d5d5d5;
+}
+
+@media (hover: hover) and (pointer: fine) {
+  .primaryButton:hover,
+  .productButton:hover {
+    transform: scale(1.045);
+    background: #333;
+  }
+}
+
+.primaryButton:focus-visible,
+.productButton:focus-visible,
+.productImageLink:focus-visible {
+  outline: var(--focus-outline, 2px solid #2563eb);
+  outline-offset: 4px;
+}
+
+/* 02 — DARK FEATURE STRIP */
+.featuresSection {
+  padding-block: 48px;
+  color: var(--color-white, #fff);
+  background: #191919;
+  background-image: linear-gradient(118deg, transparent 60%, rgb(255 255 255 / 2%) 75%, transparent 92%);
+}
+
+.featureGrid {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 20px;
+}
+
+.featureCard {
+  display: grid;
+  grid-template-columns: 48px minmax(0, 1fr);
+  align-items: center;
+  gap: 14px;
+  padding: 19px 16px;
+  min-height: 92px;
+  background: #1b1b1b;
+  border: 1px solid #242424;
+}
+
+.featureIcon {
+  width: 38px;
+  height: 38px;
+  color: #fff;
+}
+
+.featureIcon svg {
+  display: block;
+  width: 100%;
+  height: 100%;
+}
+
+.featureCard h2 {
+  margin: 0 0 3px;
+  color: #fff;
+  font-size: clamp(17px, 1.45vw, 20px);
+}
+
+.featureCard p {
+  margin: 0;
+  color: #b8b8b8;
+  font-size: 12px;
+  line-height: 1.6;
+}
+
+/* 03 — SOLUTIONS */
+.solutionsSection {
+  position: relative;
+  isolation: isolate;
+  overflow: hidden;
+  padding-block: 48px 65px;
+  background: #f7f7f7;
+}
+
+/* Very subtle architectural lines like the source page's pale blueprint */
+.solutionsSection::before {
+  content: "";
+  position: absolute;
+  pointer-events: none;
+  z-index: -1;
+  width: 49%;
+  height: 70%;
+  right: -15%;
+  bottom: -12%;
+  opacity: .21;
+  transform: rotate(-29deg);
+  background-image:
+    repeating-linear-gradient(0deg, transparent 0 38px, rgb(120 130 137 / 13%) 39px, transparent 40px),
+    repeating-linear-gradient(90deg, transparent 0 53px, rgb(120 130 137 / 11%) 54px, transparent 55px);
+}
+
+.solutionsTop,
+.solutionsBottom {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
+  gap: clamp(30px, 4vw, 55px);
+}
+
+.solutionsTop {
+  align-items: start;
+}
+
+.solutionsCopy {
+  padding-top: 0;
+}
+
+.solutionsSection h2 {
+  font-size: clamp(25px, 2.4vw, 32px);
+  margin-bottom: 15px;
+}
+
+.solutionsSection p,
+.solutionsSection li {
+  font-size: clamp(12px, 1.05vw, 14px);
+  line-height: 1.85;
+}
+
+.solutionsSection ol {
+  padding-left: 20px;
+  margin: 17px 0;
+}
+
+.solutionsSection li {
+  padding-left: 2px;
+}
+
+.roomImage {
+  position: relative;
+  width: 100%;
+  aspect-ratio: 1.305 / 1;
+  overflow: hidden;
+  background: #e5e5e5;
+}
+
+.solutionsBottom {
+  margin-top: clamp(65px, 7vw, 105px);
+  align-items: start;
+}
+
+/* 04 — PRODUCTS */
+.productsSection {
+  padding-block: 46px 42px;
+  background: var(--color-white, #fff);
+}
+
+.productGrid {
+  display: grid;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  gap: 18px;
+}
+
+.productCard {
+  min-width: 0;
+  min-height: 342px;
+  display: flex;
+  flex-direction: column;
+  align-items: stretch;
+  padding: 10px 11px 12px;
+  background: var(--color-white, #fff);
+  border: 1px solid var(--color-border, #e5e7eb);
+}
+
+.productImageLink {
+  display: block;
+  position: relative;
+  width: 100%;
+  aspect-ratio: 1 / 1;
+  overflow: hidden;
+  background: #fff;
+}
+
+.productImageLink img {
+  object-fit: contain;
+  object-position: center;
+  transition: transform var(--transition-normal, .3s ease);
+}
+
+@media (hover: hover) and (pointer: fine) {
+  .productCard:hover .productImageLink img {
+    transform: scale(1.04);
+  }
+}
+
+.productName {
+  margin: auto 0 8px;
+  padding-top: 14px;
+  color: #151515;
+  font-size: 13px;
+  font-weight: var(--font-weight-normal, 400);
+  line-height: 1.25;
+  text-align: center;
+  overflow-wrap: anywhere;
+  min-height: 44px;
+  display: flex;
+  align-items: end;
+  justify-content: center;
+}
+
+.productButton {
+  width: 100%;
+  min-height: 32px;
+  padding: 7px 10px;
+  font-size: 10px;
+}
+
+/* ==================== RESPONSIVE ==================== */
+
+@media (max-width: 1024px) {
+  .container {
+    width: min(100% - 56px, 1120px);
+  }
+
+  .featureGrid {
+    gap: 12px;
+  }
+
+  .featureCard {
+    grid-template-columns: 36px minmax(0, 1fr);
+    gap: 10px;
+    padding: 14px 11px;
+  }
+
+  .featureIcon {
+    width: 32px;
+    height: 32px;
+  }
+
+  .productGrid {
+    gap: 12px;
+  }
+
+  .productCard {
+    padding: 8px 8px 10px;
+  }
+}
+
+@media (max-width: 760px) {
+  .container {
+    width: min(100% - 32px, 620px);
+  }
+
+  .intro {
+    padding-block: 26px 38px;
+  }
+
+  .intro .container {
+    width: min(100% - 32px, 620px);
+  }
+
+  .introGrid,
+  .solutionsTop,
+  .solutionsBottom {
+    grid-template-columns: minmax(0, 1fr);
+  }
+
+  .introGrid {
+    gap: 16px;
+  }
+
+  .introImage {
+    aspect-ratio: 1 / 0.8;
+  }
+
+  .introContent {
+    padding-block: 7px;
+  }
+
+  .introContent h1,
+  .solutionsSection h2 {
+    font-size: clamp(27px, 6vw, 34px);
+  }
+
+  .introContent p,
+  .solutionsSection p,
+  .solutionsSection li {
+    font-size: var(--font-size-sm, 14px);
+  }
+
+  .featuresSection {
+    padding-block: 25px;
+  }
+
+  .featureGrid {
+    grid-template-columns: 1fr;
+    gap: 9px;
+  }
+
+  .featureCard {
+    grid-template-columns: 42px minmax(0, 1fr);
+    padding: 13px 16px;
+  }
+
+  .solutionsSection {
+    padding-block: 36px 45px;
+  }
+
+  .solutionsTop {
+    gap: 24px;
+  }
+
+  .solutionsBottom {
+    gap: 29px;
+    margin-top: 46px;
+  }
+
+  .productGrid {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 14px;
+  }
+
+  .productCard {
+    min-height: 0;
+  }
+
+  .productName {
+    font-size: 13px;
+  }
+}
+
+@media (max-width: 400px) {
+  .introImage {
+    aspect-ratio: 1 / 0.9;
+  }
+
+  .primaryButton {
+    min-height: 44px;
+  }
+
+  .productGrid {
+    gap: 9px;
+  }
+
+  .productCard {
+    padding: 7px;
+  }
+
+  .productName {
+    font-size: 12px;
+    min-height: 52px;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .primaryButton,
+  .productButton,
+  .productImageLink img {
+    transition: none;
+  }
+
+  .primaryButton:hover,
+  .productButton:hover,
+  .productCard:hover .productImageLink img {
+    transform: none;
+  }
+}

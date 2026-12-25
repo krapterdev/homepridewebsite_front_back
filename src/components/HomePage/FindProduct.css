@@ -1,0 +1,518 @@
+/* ==========================================================================
+   09. FIND PRODUCT (PROBLEM CARDS)
+   ========================================================================== */
+
+/* ----- Desktop ----- */
+
+/* Find Product wrapper, heading & divider */
+.hp-find-product {
+    width: 100%;
+    padding: 60px;
+    background: #ffffff;
+    font-family: "Raleway", sans-serif;
+    overflow: hidden;
+    box-sizing: border-box;
+}
+
+.hp-find-product *,
+.hp-find-product *::before,
+.hp-find-product *::after {
+    box-sizing: border-box;
+}
+
+.hp-find-product-container {
+    width: 100%;
+    max-width: 1600px;
+    margin: 0 auto;
+}
+
+.hp-find-product-label {
+    margin: 0 0 4px;
+    color: #ff0808;
+    font-size: 22px;
+    font-weight: 500;
+    line-height: 1.4;
+    text-transform: uppercase;
+}
+
+.hp-find-product-title {
+    margin: 0;
+    color: #111111;
+    font-size: clamp(32px, 3.8vw, 50px);
+    font-weight: 300;
+    line-height: 1.15;
+    letter-spacing: -0.8px;
+}
+
+.hp-find-product-divider {
+    width: 60px;
+    height: 1px;
+    margin: 18px 0;
+    border-top: 1px dotted #222222;
+}
+
+/* Main layout */
+.hp-find-product-grid {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
+    gap: 44px;
+    align-items: start;
+}
+
+.hp-find-product-column {
+    min-width: 0;
+}
+
+/* Cards */
+.hp-problem-card {
+    position: relative;
+    min-width: 0;
+    overflow: hidden;
+    background: #eeeeee;
+    isolation: isolate;
+}
+
+.hp-problem-card img {
+    display: block;
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    object-position: center;
+    transform: scale(1);
+    transition: transform 0.5s ease;
+}
+
+/* Small top cards */
+.hp-problem-small-grid {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
+    gap: 18px;
+    margin-bottom: 32px;
+}
+
+.hp-problem-stone,
+.hp-problem-waterproofing {
+    height: 266px;
+}
+
+/* Wall Care */
+.hp-problem-wall {
+    height: 482px;
+    margin-left: 18px;
+    margin-right: 2px;
+}
+
+/* Tile Installation */
+.hp-problem-installation {
+    height: 496px;
+    margin-top: 8px;
+    margin-bottom: 32px;
+}
+
+/* Bottom cards */
+.hp-problem-bottom-grid {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
+    gap: 34px;
+    margin: 0 -2px;
+}
+
+.hp-problem-tap,
+.hp-problem-adhesive {
+    height: 251px;
+}
+
+/* Overlay text */
+.hp-problem-content {
+    position: absolute;
+    z-index: 2;
+    top: 34px;
+    left: 0;
+    width: 72%;
+    padding: 12px;
+    color: #ffffff;
+    background: #ff0808;
+    display: none !important;
+}
+
+.hp-problem-content.hp-problem-yellow {
+    color: #111111;
+    background: #fff500;
+}
+
+.hp-problem-content h3 {
+    margin: 0 0 3px;
+    font-size: 21px;
+    font-weight: 400;
+    line-height: 1.2;
+}
+
+.hp-problem-content p {
+    margin: 0;
+    font-size: 14px;
+    font-weight: 400;
+    line-height: 1.3;
+}
+
+/* Stone Care */
+.hp-problem-stone .hp-problem-content {
+    top: 34px;
+    width: 70%;
+    padding: 12px;
+}
+
+/* Waterproofing */
+.hp-problem-waterproofing .hp-problem-content {
+    top: 34px;
+    width: 72%;
+    padding: 12px;
+}
+
+/* Wall Care (text overlay) */
+.hp-problem-wall .hp-problem-content {
+    top: 28px;
+    width: 58%;
+    padding: 27px 17px 32px;
+}
+
+.hp-problem-wall .hp-problem-content h3 {
+    font-size: 38px;
+    line-height: 1.15;
+}
+
+.hp-problem-wall .hp-problem-content p {
+    font-size: 20px;
+    line-height: 1.25;
+}
+
+/* Tile Installation (text overlay) */
+.hp-problem-installation .hp-problem-content {
+    top: 30px;
+    width: 66%;
+    padding: 16px 14px 20px;
+}
+
+.hp-problem-installation .hp-problem-content h3 {
+    margin-bottom: 4px;
+    font-size: 36px;
+    line-height: 1.15;
+}
+
+.hp-problem-installation .hp-problem-content p {
+    font-size: 20px;
+    line-height: 1.3;
+}
+
+/* Tap Cleaner + Tile Adhesive */
+.hp-problem-tap .hp-problem-content,
+.hp-problem-adhesive .hp-problem-content {
+    top: 32px;
+    width: 72%;
+    padding: 12px 9px;
+}
+
+.hp-problem-tap .hp-problem-content h3,
+.hp-problem-adhesive .hp-problem-content h3 {
+    font-size: 19px;
+}
+
+.hp-problem-tap .hp-problem-content p,
+.hp-problem-adhesive .hp-problem-content p {
+    font-size: 12px;
+    line-height: 1.3;
+}
+
+/* Know More button */
+.hp-find-product-button-wrap {
+    display: flex;
+    justify-content: center;
+    margin-top: 20px;
+}
+
+.hp-find-product-button {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    min-width: 218px;
+    min-height: 43px;
+    padding: 12px 30px;
+    border: 0;
+    border-radius: 0;
+    background: #ff0808;
+    color: #ffffff;
+    font-family: inherit;
+    font-size: 17px;
+    font-weight: 500;
+    line-height: 1.2;
+    text-align: center;
+    text-decoration: none;
+    cursor: pointer;
+    transform: scale(1);
+    transform-origin: center;
+    transition: transform 0.3s ease, background-color 0.3s ease, box-shadow 0.3s ease;
+}
+
+.hp-find-product-button:hover {
+    transform: scale(1.08);
+    background: #e60000;
+    box-shadow: 0 8px 20px rgba(255, 8, 8, 0.18);
+}
+
+.hp-find-product-button:focus-visible {
+    outline: 2px solid #111111;
+    outline-offset: 4px;
+}
+
+@media (hover: hover) and (pointer: fine) {
+    .hp-problem-card:hover img {
+        transform: scale(1.08);
+    }
+}
+
+/* ----- Tablet ----- */
+
+@media (max-width: 1024px) {
+    .hp-find-product {
+        padding: 40px;
+    }
+
+    .hp-find-product-grid {
+        gap: 24px;
+    }
+
+    .hp-problem-small-grid {
+        gap: 12px;
+        margin-bottom: 24px;
+    }
+
+    .hp-problem-stone,
+    .hp-problem-waterproofing {
+        height: 220px;
+    }
+
+    .hp-problem-wall {
+        height: 390px;
+        margin-left: 0;
+    }
+
+    .hp-problem-installation {
+        height: 410px;
+    }
+
+    .hp-problem-bottom-grid {
+        gap: 16px;
+    }
+
+    .hp-problem-tap,
+    .hp-problem-adhesive {
+        height: 210px;
+    }
+
+    .hp-problem-content h3 {
+        font-size: 18px;
+    }
+
+    .hp-problem-content p {
+        font-size: 12px;
+    }
+
+    .hp-problem-wall .hp-problem-content {
+        width: 68%;
+        padding: 18px 12px;
+    }
+
+    .hp-problem-wall .hp-problem-content h3 {
+        font-size: 29px;
+    }
+
+    .hp-problem-wall .hp-problem-content p {
+        font-size: 16px;
+    }
+
+    .hp-problem-installation .hp-problem-content {
+        width: 80%;
+    }
+
+    .hp-problem-installation .hp-problem-content h3 {
+        font-size: 28px;
+    }
+
+    .hp-problem-installation .hp-problem-content p {
+        font-size: 16px;
+    }
+}
+
+/* ----- Mobile ----- */
+
+@media (max-width: 640px) {
+    .hp-find-product {
+        padding: 30px 20px;
+    }
+
+    .hp-find-product-label {
+        font-size: 17px;
+    }
+
+    .hp-find-product-title {
+        font-size: 32px;
+        line-height: 1.12;
+        letter-spacing: -0.4px;
+    }
+
+    .hp-find-product-divider {
+        margin: 14px 0 18px;
+    }
+
+    .hp-find-product-grid {
+        grid-template-columns: minmax(0, 1fr);
+        gap: 24px;
+    }
+
+    .hp-problem-small-grid {
+        gap: 12px;
+        margin-bottom: 20px;
+    }
+
+    .hp-problem-stone,
+    .hp-problem-waterproofing {
+        height: 210px;
+    }
+
+    .hp-problem-wall {
+        height: 340px;
+        margin: 0;
+    }
+
+    .hp-problem-installation {
+        height: 350px;
+        margin: 0 0 20px;
+    }
+
+    .hp-problem-bottom-grid {
+        gap: 12px;
+        margin: 0;
+    }
+
+    .hp-problem-tap,
+    .hp-problem-adhesive {
+        height: 205px;
+    }
+
+    .hp-problem-content {
+        top: 18px;
+        width: 88%;
+        padding: 10px;
+    }
+
+    .hp-problem-content h3 {
+        font-size: 17px;
+    }
+
+    .hp-problem-content p {
+        font-size: 12px;
+        line-height: 1.3;
+    }
+
+    .hp-problem-stone .hp-problem-content,
+    .hp-problem-waterproofing .hp-problem-content {
+        top: 18px;
+        width: 90%;
+        padding: 9px;
+    }
+
+    .hp-problem-wall .hp-problem-content {
+        top: 20px;
+        width: 76%;
+        padding: 17px 12px;
+    }
+
+    .hp-problem-wall .hp-problem-content h3 {
+        font-size: 27px;
+    }
+
+    .hp-problem-wall .hp-problem-content p {
+        font-size: 15px;
+    }
+
+    .hp-problem-installation .hp-problem-content {
+        top: 20px;
+        width: 88%;
+        padding: 13px 11px;
+    }
+
+    .hp-problem-installation .hp-problem-content h3 {
+        font-size: 27px;
+    }
+
+    .hp-problem-installation .hp-problem-content p {
+        font-size: 15px;
+    }
+
+    .hp-problem-tap .hp-problem-content,
+    .hp-problem-adhesive .hp-problem-content {
+        top: 16px;
+        width: 95%;
+        padding: 9px 7px;
+    }
+
+    .hp-problem-tap .hp-problem-content h3,
+    .hp-problem-adhesive .hp-problem-content h3 {
+        font-size: 16px;
+    }
+
+    .hp-problem-tap .hp-problem-content p,
+    .hp-problem-adhesive .hp-problem-content p {
+        font-size: 11px;
+    }
+
+    .hp-find-product-button-wrap {
+        margin-top: 20px;
+    }
+
+    .hp-find-product-button {
+        min-width: 190px;
+    }
+}
+
+@media (max-width: 380px) {
+    .hp-find-product {
+        padding: 25px 14px;
+    }
+
+    .hp-find-product-title {
+        font-size: 28px;
+    }
+
+    .hp-problem-small-grid,
+    .hp-problem-bottom-grid {
+        gap: 8px;
+    }
+
+    .hp-problem-stone,
+    .hp-problem-waterproofing {
+        height: 190px;
+    }
+
+    .hp-problem-tap,
+    .hp-problem-adhesive {
+        height: 190px;
+    }
+
+    .hp-problem-content h3 {
+        font-size: 15px;
+    }
+
+    .hp-problem-content p {
+        font-size: 11px;
+    }
+}
+
+/* ----- Accessibility — reduced motion ----- */
+
+@media (prefers-reduced-motion: reduce) {
+
+    .hp-problem-card img,
+    .hp-find-product-button {
+        transition: none;
+    }
+}

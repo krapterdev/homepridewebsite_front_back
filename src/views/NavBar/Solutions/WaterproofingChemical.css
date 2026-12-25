@@ -1,0 +1,253 @@
+.solution-waterproofing-container {
+  max-width: 100%;
+  margin: 0 auto;
+  padding: 48px 24px 100px;
+}
+
+/* Main two-column section */
+.solution-waterproofing-intro {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 16px;
+  align-items: start;
+}
+
+.solution-waterproofing-intro-copy {
+  min-width: 0;
+  padding-top: 7px;
+}
+
+.solution-waterproofing-heading,
+.solution-waterproofing-section-heading {
+  color: #222;
+  font-family: var(--font-primary);
+  font-weight: 300;
+  letter-spacing: 0;
+  text-transform: none;
+}
+
+.solution-waterproofing-heading {
+  margin: 0 0 25px;
+  /* font-size: 36px; */
+  line-height: 1.2;
+}
+
+.solution-waterproofing-rule {
+  display: block;
+  width: 51px;
+  height: 0;
+  margin: 0 0 15px;
+  border-top: 1px dotted #666;
+}
+
+.solution-waterproofing-paragraph {
+  margin: 0 0 18px;
+  color: #282828;
+  /* font-size: 13px; */
+  font-weight: 400;
+  line-height: 1.77;
+  text-transform: none;
+}
+
+.solution-waterproofing-paragraph strong {
+  color: #111;
+  font-weight: 700;
+}
+
+.solution-waterproofing-separate {
+  margin-bottom: 20px;
+}
+
+.solution-waterproofing-section-heading {
+  margin: 0 0 19px;
+  /* font-size: 27px; */
+  line-height: 1.25;
+}
+
+.solution-waterproofing-subtitle {
+  margin-top: 0;
+  margin-bottom: 18px;
+}
+
+/* Reference screenshot: gray-backed 2x2 grid */
+.solution-waterproofing-image-grid {
+  width: 100%;
+  /* background: #b7b7b7; */
+  overflow: hidden;
+ 
+}
+
+
+/* .solution-waterproofing-image-grid { */
+/* display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  grid-template-rows: repeat(2, minmax(0, 1fr));
+  gap: 10px; */
+/* width: 100%; */
+/* aspect-ratio: 553 / 443;
+  padding: 8px; */
+/* background: #b7b7b7; */
+/* overflow: hidden; */
+/* } */
+
+.solution-waterproofing-image-grid img {
+  display: block;
+  width: 90%;
+  /* height: 100%; */
+  min-width: 0;
+  min-height: 0;
+  /* object-fit: cover; */
+   margin-left: auto;
+  margin-right: 0;
+  /* text-align: right; */
+}
+
+/* Product image and caption */
+.solution-waterproofing-products {
+  margin-top: 80px;
+}
+
+.solution-waterproofing-product-card {
+  width: 350px;
+  max-width: 100%;
+  margin: 0;
+  text-align: center;
+}
+
+.solution-waterproofing-product-image {
+  display: block;
+  width: 100%;
+  aspect-ratio: 1 / 1;
+  object-fit: contain;
+  border: 1px solid #0000003d;
+}
+
+.solution-waterproofing-product-image:hover {
+border: 1px solid black;
+cursor: pointer;
+}
+
+
+.solution-waterproofing-product-card figcaption {
+  padding: 5px 5px 0;
+  color: #1d1d1d;
+  font-family: var(--font-primary);
+  /* font-size: 11px; */
+  font-weight: 600;
+  line-height: 1.25;
+}
+
+/* Benefits and applications */
+.solution-waterproofing-info {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 16px;
+  margin-top: 135px;
+}
+
+.solution-waterproofing-info-column {
+  min-width: 0;
+}
+
+.solution-waterproofing-info-column>.solution-waterproofing-paragraph {
+  margin-bottom: 17px;
+}
+
+.solution-waterproofing-numbered-list {
+  margin: 0;
+  padding-left: 18px;
+  color: #222;
+  /* font-size: 13px; */
+  line-height: 1.85;
+  list-style: decimal outside;
+}
+
+.solution-waterproofing-numbered-list li {
+  margin: 0;
+  padding: 0;
+}
+
+.solution-waterproofing-info-column>.solution-waterproofing-outro {
+  margin-top: 16px;
+}
+
+/* Tablet: stack the top section without horizontal overflow. */
+@media (max-width: 900px) {
+  .solution-waterproofing-container {
+    padding: 55px 24px 75px;
+  }
+
+  .solution-waterproofing-intro {
+    grid-template-columns: 1fr;
+    gap: 30px;
+  }
+
+  .solution-waterproofing-intro-copy {
+    padding-top: 0;
+  }
+
+  .solution-waterproofing-image-grid {
+    max-width: 650px;
+  }
+
+  .solution-waterproofing-products {
+    margin-top: 27px;
+  }
+
+  .solution-waterproofing-info {
+    margin-top: 75px;
+    gap: 35px;
+  }
+}
+
+/* Mobile phones */
+@media (max-width: 640px) {
+  .solution-waterproofing-container {
+    padding: 38px 18px 60px;
+  }
+
+  .solution-waterproofing-heading {
+    margin-bottom: 30px;
+    /* font-size: 32px; */
+  }
+
+  /* .solution-waterproofing-section-heading {
+    font-size: 25px;
+  } */
+
+  .solution-waterproofing-paragraph,
+  .solution-waterproofing-numbered-list {
+    /* font-size: 13px; */
+    line-height: 1.75;
+  }
+
+  .solution-waterproofing-image-grid {
+    gap: 6px;
+    padding: 6px;
+  }
+
+  .solution-waterproofing-product-card {
+    width: min(248px, 100%);
+  }
+
+  .solution-waterproofing-info {
+    grid-template-columns: 1fr;
+    gap: 43px;
+    margin-top: 68px;
+  }
+}
+
+@media (max-width: 360px) {
+  .solution-waterproofing-container {
+    padding-right: 14px;
+    padding-left: 14px;
+  }
+
+  /* .solution-waterproofing-heading {
+    font-size: 29px;
+  } */
+
+  /* .solution-waterproofing-section-heading {
+    font-size: 23px;
+  } */
+}

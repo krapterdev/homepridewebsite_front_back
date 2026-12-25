@@ -1,0 +1,177 @@
+/* ==========================================================================
+   10. OUR VALUES
+   ========================================================================== */
+
+/* ----- Desktop ----- */
+
+/* Values section */
+#home-pride-values-section {
+    background: #ff0808;
+    color: #fff;
+    margin: 50px 0;
+    overflow: hidden;
+    letter-spacing: 1.20;
+}
+
+#home-pride-values-section,
+#home-pride-values-section * {
+    box-sizing: border-box;
+}
+
+#home-pride-values-section .home-pride-values-row {
+    display: grid;
+    grid-template-columns: 1fr 0.9fr;
+    align-items: center;
+    min-height: 640px;
+}
+
+#home-pride-values-section .home-pride-values-visual {
+    min-width: 0;
+}
+
+#home-pride-values-section .home-pride-values-image {
+    display: block;
+    width: 100%;
+    height: 515px;
+    object-fit: cover;
+    object-position: center;
+    border: 0;
+    border-radius: 10px 0 0 10px;
+    box-shadow: -2px 4px 0px 2px #eaff00;
+}
+
+#home-pride-values-section .home-pride-values-content {
+    min-width: 0;
+    padding: 0px 155px 0px 55px;
+}
+
+#home-pride-values-section .home-pride-values-eyebrow {
+    color: #fff;
+    font-family: "Abel", sans-serif;
+    font-weight: 700;
+    line-height: 1.1;
+    text-transform: uppercase;
+    margin: 0 0 20px;
+}
+
+#home-pride-values-section .home-pride-values-title {
+    color: #fff;
+    font-family: "Abel", sans-serif;
+    font-size: clamp(36px, 2.75vw, 38px);
+    font-weight: 700;
+    line-height: 1.13;
+    margin: 0;
+}
+
+#home-pride-values-section .home-pride-values-dots {
+    width: 75px;
+    margin: 20px 0 20px;
+    border: 0;
+    border-top: 2px dotted #fff;
+    opacity: 1;
+}
+
+#home-pride-values-section .home-pride-values-copy {
+    color: #fff;
+    font-weight: 600;
+    line-height: 1.84;
+    margin-bottom: 20px;
+    font-family: 'Raleway';
+    text-transform: capitalize;
+}
+
+#home-pride-values-section .home-pride-values-button {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    width: 240px;
+    min-height: 55px;
+    margin-top: 40px;
+    background: #fff;
+    color: #ff0808;
+    border: 0;
+    border-radius: 0;
+    font-size: 22px;
+    text-decoration: none;
+    transition: transform 0.3s ease;
+}
+
+#home-pride-values-section .home-pride-values-button:hover {
+    transform: scale(1.08);
+}
+
+/* ----- Tablet ----- */
+
+@media (max-width: 1100px) {
+    #home-pride-values-section .home-pride-values-row {
+        min-height: 0;
+        grid-template-columns: 1fr 1fr;
+    }
+
+    #home-pride-values-section .home-pride-values-image {
+        height: 540px;
+    }
+
+    #home-pride-values-section .home-pride-values-content {
+        padding: 32px 22px 32px 0;
+    }
+
+    #home-pride-values-section .home-pride-values-copy {
+        font-size: 16px;
+        line-height: 1.7;
+    }
+
+    #home-pride-values-section .home-pride-values-button {
+        margin-top: 32px;
+    }
+}
+
+/* ----- Mobile ----- */
+
+@media (max-width: 767px) {
+    #home-pride-values-section {
+        margin: 24px 0 40px;
+    }
+
+    #home-pride-values-section .home-pride-values-row {
+        display: grid;
+        grid-template-columns: 1fr;
+        gap: 0;
+        min-height: 0;
+    }
+
+    #home-pride-values-section .home-pride-values-image {
+        height: auto;
+        aspect-ratio: 1.515 / 1;
+        border-radius: 0 0 14px 0;
+    }
+
+    #home-pride-values-section .home-pride-values-content {
+        padding: 30px 22px 36px;
+    }
+
+    #home-pride-values-section .home-pride-values-eyebrow {
+        font-size: 23px;
+        margin-bottom: 12px;
+    }
+
+    #home-pride-values-section .home-pride-values-title {
+        font-size: 38px;
+    }
+
+    #home-pride-values-section .home-pride-values-dots {
+        margin: 23px 0 18px;
+    }
+
+    #home-pride-values-section .home-pride-values-copy {
+        font-size: 16px;
+        line-height: 1.7;
+    }
+
+    #home-pride-values-section .home-pride-values-button {
+        width: 100%;
+        min-height: 58px;
+        margin-top: 28px;
+        font-size: 20px;
+    }
+}

@@ -1,0 +1,411 @@
+/* ===== COMPONENT BASE ===== */
+
+.btad-page {
+  width: 100%;
+  max-width: 1480px;
+  margin: 0 auto;
+  padding: 75px 60px 125px;
+  background: #fff;
+  /* color: #252525; */
+  /* font-family: 'Lato', Arial, sans-serif;
+  font-size: 15px; */
+  line-height: 1.75;
+  box-sizing: border-box;
+}
+
+.btad-page *,
+.btad-page *::before,
+.btad-page *::after {
+  box-sizing: border-box;
+}
+
+.btad-page h1,
+.btad-page h2,
+.btad-page h3,
+.btad-page p,
+.btad-page ol,
+.btad-page ul {
+  margin: 0;
+}
+
+.btad-page h1,
+.btad-page h2,
+.btad-page h3 {
+  font-family: var(--font-primary);
+  /* color: #222; */
+  font-weight: 300;
+  letter-spacing: .1px;
+}
+
+.btad-page h1 {
+  /* font-size: 36px; */
+  line-height: 1.22;
+}
+
+.btad-page h2 {
+  /* font-size: 34px; */
+  line-height: 1.28;
+}
+
+.btad-page h3 {
+  /* font-size: 29px; */
+  line-height: 1.32;
+}
+
+.btad-page p {
+  margin-bottom: 20px;
+}
+
+.btad-divider {
+  width: 65px;
+  border-top: 1px dotted #555;
+  margin: 22px 0 19px;
+}
+
+.btad-sr-only {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  padding: 0;
+  margin: -1px;
+  overflow: hidden;
+  clip: rect(0, 0, 0, 0);
+  white-space: nowrap;
+  border: 0;
+}
+
+/* ===== SECTION 1: INTRODUCTION ===== */
+
+.btad-intro h1 {
+  margin: 0;
+}
+
+.btad-intro p:last-child {
+  margin-bottom: 0;
+}
+
+/* ===== SECTION 2: DEALER FORM & VIDEO ===== */
+
+.btad-join {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  align-items: start;
+  column-gap: 18px;
+  margin-top: 84px;
+}
+
+.btad-form {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  gap: 16px;
+  min-width: 0;
+  padding: 0 0 0 8px;
+}
+
+.btad-form input {
+  display: block;
+  width: 100%;
+  min-width: 0;
+  height: 39px;
+  padding: 0 15px;
+  /* background: #181722; */
+  border: 1px solid #181722;
+  border-radius: 6px;
+  box-shadow: none;
+  /* color: #fff; */
+  /* font: 14px 'Lato', Arial, sans-serif; */
+  outline: none;
+  transition:
+    border-color .25s ease,
+    box-shadow .25s ease;
+}
+
+.btad-form input::placeholder {
+  color: #000000a7;
+  opacity: 1;
+}
+
+.btad-form input:focus {
+  border-color: #f22a36;
+  box-shadow: 0 0 0 2px rgba(242, 42, 54, .13);
+}
+
+.btad-submit {
+  display: inline-flex;
+  justify-content: center;
+  align-items: center;
+  min-height: 38px;
+  padding: 7px 20px;
+  border: 0;
+  border-radius: 100px;
+  background: #ef1e2c;
+  color: #fff;
+  font-weight: 700;
+  line-height: 1.3;
+  cursor: pointer;
+  transition:
+    background-color .3s ease,
+    transform .3s ease;
+}
+
+.btad-submit:hover {
+  background: #f0f0f0;
+  /* transform: translateY(-1px); */
+  color: black;
+  background-color: #55555540;
+  border: 1px solid black;
+}
+
+.btad-submit:focus-visible {
+  outline: 1px solid #c81622;
+  outline-offset: 3px;
+}
+
+/* ===== YOUTUBE VIDEO ===== */
+
+.btad-video {
+  width: 100%;
+  aspect-ratio: 16 / 9;
+  overflow: hidden;
+  background: #101010;
+}
+
+.btad-video iframe {
+  display: block;
+  width: 100%;
+  height: 100%;
+  border: 0;
+}
+
+/* ===== SECTION 3: WHY BECOME DEALER ===== */
+
+.btad-why {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 32px;
+  align-items: start;
+  margin-top: 155px;
+}
+
+.btad-why-content {
+  min-width: 0;
+}
+
+.btad-why-content h2 {
+  max-width: 630px;
+}
+
+.btad-why-content .btad-divider {
+  margin: 23px 0 19px;
+}
+
+.btad-why-content h3 {
+  margin: 25px 0 18px;
+}
+
+.btad-plain-list {
+  list-style: none;
+  padding: 0 0 0 16px;
+}
+
+.btad-page .btad-plain-list {
+  margin-bottom: 20px;
+}
+
+.btad-page .btad-plain-list li {
+  margin: 0;
+}
+
+/* ===== SECOND SECTION IMAGE ===== */
+
+.btad-why-image {
+  min-width: 0;
+}
+
+.btad-why-image img {
+  display: block;
+  width: 100%;
+  height: auto;
+  max-height: 640px;
+  object-fit: contain;
+  object-position: center top;
+}
+
+/* ===== SECTION 4: PROCESS & ELIGIBILITY ===== */
+
+.btad-info-grid {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  column-gap: 32px;
+  align-items: start;
+  margin-top: 137px;
+}
+
+.btad-info-column {
+  min-width: 0;
+}
+
+.btad-info-column h2 {
+  margin-bottom: 22px;
+}
+
+.btad-info-column ol,
+.btad-range ol {
+  padding-left: 19px;
+  margin: 0 0 20px;
+}
+
+.btad-info-column li,
+.btad-range li {
+  margin: 0;
+}
+
+/* ===== SECTION 5: PRODUCT RANGE ===== */
+
+.btad-range {
+  margin-top: 43px;
+}
+
+.btad-range h2 {
+  margin-bottom: 20px;
+}
+
+.btad-range p:last-child {
+  margin-bottom: 0;
+}
+
+/* ===== LAPTOP RESPONSIVE ===== */
+
+@media (max-width: 1200px) {
+  .btad-page {
+    padding: 65px 44px 100px;
+    /* font-size: 14px; */
+  }
+
+  .btad-join {
+    margin-top: 67px;
+  }
+
+  .btad-why {
+    margin-top: 120px;
+  }
+
+  .btad-info-grid {
+    margin-top: 110px;
+  }
+}
+
+/* ===== TABLET RESPONSIVE ===== */
+
+@media (max-width: 800px) {
+  .btad-page {
+    padding: 43px 28px 75px;
+  }
+ 
+  .btad-join {
+    column-gap: 14px;
+    margin-top: 55px;
+  }
+
+  .btad-form {
+    padding-left: 0;
+    gap: 12px;
+  }
+
+  .btad-form input {
+    height: 38px;
+    /* font-size: 12px; */
+  }
+
+  .btad-why {
+    gap: 24px;
+    margin-top: 90px;
+  }
+
+  .btad-info-grid {
+    column-gap: 24px;
+    margin-top: 85px;
+  }
+}
+
+/* ===== MOBILE RESPONSIVE ===== */
+
+@media (max-width: 650px) {
+  .btad-page {
+    padding: 30px 20px 60px;
+    /* font-size: 14px; */
+    line-height: 1.7;
+  }
+
+  .btad-page p {
+    margin-bottom: 16px;
+  }
+
+  .btad-divider {
+    margin: 18px 0 17px;
+  }
+
+  .btad-join,
+  .btad-why,
+  .btad-info-grid {
+    grid-template-columns: minmax(0, 1fr);
+  }
+
+  .btad-join {
+    gap: 30px;
+    margin-top: 36px;
+  }
+
+  .btad-form {
+    gap: 12px;
+  }
+
+  .btad-form input {
+    height: 42px;
+    /* font-size: 13px; */
+  }
+
+  .btad-submit {
+    min-height: 39px;
+  }
+
+  .btad-why {
+    margin-top: 70px;
+    gap: 24px;
+  }
+
+  .btad-why-image img {
+    max-height: 480px;
+  }
+
+  .btad-why-content h3 {
+    margin: 23px 0 16px;
+  }
+
+  .btad-info-grid {
+    margin-top: 65px;
+    gap: 30px;
+  }
+
+  .btad-info-column h2 {
+    margin-bottom: 14px;
+  }
+
+  .btad-range {
+    margin-top: 35px;
+  }
+
+  .btad-range h2 {
+    margin-bottom: 14px;
+  }
+}
+
+/* ===== REDUCED MOTION ===== */
+
+@media (prefers-reduced-motion: reduce) {
+  .btad-form input,
+  .btad-submit {
+    transition: none;
+  }
+}

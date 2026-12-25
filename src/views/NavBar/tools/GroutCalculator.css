@@ -1,0 +1,170 @@
+.hp-grout-calc-page {
+  font-family: 'Raleway', sans-serif;
+  background: #f1f5f9;
+  min-height: 100vh;
+  padding: 36px 16px 64px;
+  color: #0f172a;
+}
+
+.hp-grout-calc-container {
+  max-width: 960px;
+  margin: 0 auto;
+  background: #ffffff;
+  border-radius: 20px;
+  overflow: hidden;
+  box-shadow: 0 20px 50px rgba(15, 23, 42, 0.1);
+  border: 1px solid #e2e8f0;
+}
+
+.hp-grout-calc-hero {
+  background: linear-gradient(135deg, #0f172a 0%, #1d4ed8 55%, #2563eb 100%);
+  color: #ffffff;
+  padding: 40px 32px;
+  text-align: center;
+}
+
+.hp-grout-calc-hero h1 {
+  font-family: 'Abel', sans-serif;
+  font-size: clamp(1.9rem, 3.6vw, 2.75rem);
+  font-weight: 700;
+  margin: 0 0 10px;
+  color: #ffffff;
+}
+
+.hp-grout-calc-hero p {
+  margin: 0 auto;
+  max-width: 640px;
+  font-size: 1rem;
+  color: #dbeafe;
+  line-height: 1.55;
+}
+
+.hp-grout-calc-body {
+  padding: 32px;
+}
+
+.hp-grout-calc-product-row {
+  margin-bottom: 24px;
+}
+
+.hp-grout-calc-label {
+  display: block;
+  font-size: 0.9rem;
+  font-weight: 700;
+  color: #1e293b;
+  margin-bottom: 8px;
+}
+
+.hp-grout-calc-select,
+.hp-grout-calc-input {
+  width: 100%;
+  padding: 12px 14px;
+  border: 1.5px solid #cbd5e1;
+  border-radius: 10px;
+  font-size: 1rem;
+  font-family: inherit;
+  color: #0f172a;
+  background: #ffffff;
+  box-sizing: border-box;
+  transition: border-color 0.2s, box-shadow 0.2s;
+}
+
+.hp-grout-calc-select:focus,
+.hp-grout-calc-input:focus {
+  outline: none;
+  border-color: #2563eb;
+  box-shadow: 0 0 0 3px rgba(37, 99, 235, 0.15);
+}
+
+.hp-grout-calc-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+  gap: 18px;
+  margin-bottom: 28px;
+}
+
+.hp-grout-calc-results {
+  background: linear-gradient(135deg, #eff6ff 0%, #f8fafc 100%);
+  border: 1.5px solid #bfdbfe;
+  border-radius: 16px;
+  padding: 24px;
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(190px, 1fr));
+  gap: 16px;
+}
+
+.hp-grout-calc-stat {
+  background: #ffffff;
+  border-radius: 12px;
+  padding: 16px;
+  border: 1px solid #e2e8f0;
+}
+
+.hp-grout-calc-stat-label {
+  font-size: 0.8rem;
+  text-transform: uppercase;
+  letter-spacing: 0.05em;
+  color: #64748b;
+  font-weight: 700;
+  margin-bottom: 6px;
+}
+
+.hp-grout-calc-stat-value {
+  font-family: 'Abel', sans-serif;
+  font-size: 1.75rem;
+  font-weight: 700;
+  color: #1d4ed8;
+}
+
+.hp-grout-calc-stat-sub {
+  font-size: 0.82rem;
+  color: #475569;
+  margin-top: 4px;
+}
+
+.hp-grout-calc-actions {
+  margin-top: 22px;
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: space-between;
+  align-items: center;
+  gap: 12px;
+}
+
+.hp-grout-calc-reset {
+  background: #e2e8f0;
+  color: #1e293b;
+  border: none;
+  padding: 12px 22px;
+  border-radius: 10px;
+  font-weight: 700;
+  cursor: pointer;
+}
+
+.hp-grout-calc-reset:hover {
+  background: #cbd5e1;
+}
+
+.hp-grout-calc-cta {
+  display: inline-block;
+  background: #1d4ed8;
+  color: #ffffff;
+  text-decoration: none;
+  padding: 12px 24px;
+  border-radius: 10px;
+  font-weight: 700;
+  transition: background 0.2s;
+}
+
+.hp-grout-calc-cta:hover {
+  background: #1e40af;
+}
+
+@media (max-width: 640px) {
+  .hp-grout-calc-hero {
+    padding: 30px 20px;
+  }
+  .hp-grout-calc-body {
+    padding: 20px 16px;
+  }
+}

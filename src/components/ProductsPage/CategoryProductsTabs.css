@@ -1,0 +1,39 @@
+.hp-cat-tabs-wrap {
+  width: 100%;
+  max-width: var(--container-wide, 1440px);
+  margin: 0 auto;
+  padding: 28px 20px 0;
+}
+
+.hp-cat-tabs {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 10px;
+  justify-content: center;
+  border-bottom: 2px solid #e5e7eb;
+  padding-bottom: 14px;
+}
+
+.hp-cat-tab {
+  border: 1px solid #d1d5db;
+  background: #fff;
+  color: #111;
+  padding: 9px 16px;
+  border-radius: 6px;
+  font-family: "Raleway", sans-serif;
+  font-size: 14px;
+  font-weight: 600;
+  cursor: pointer;
+  transition: all 0.2s ease;
+}
+
+.hp-cat-tab:hover {
+  border-color: var(--hp-red, #ed1c24);
+  color: var(--hp-red, #ed1c24);
+}
+
+.hp-cat-tab.is-active {
+  background: var(--hp-red, #ed1c24);
+  border-color: var(--hp-red, #ed1c24);
+  color: #fff;
+}

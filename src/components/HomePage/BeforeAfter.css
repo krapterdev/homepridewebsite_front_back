@@ -1,0 +1,110 @@
+/* ==========================================================================
+   07. BEFORE / AFTER
+   ========================================================================== */
+
+/* ----- Desktop ----- */
+
+#homepride-before-after,
+#homepride-before-after * {
+    box-sizing: border-box;
+}
+
+#homepride-before-after {
+    width: 100%;
+    margin: 0;
+    padding: 5px 0 0;
+    overflow: hidden;
+    background: #fff;
+    font-family: "Abel", sans-serif;
+}
+
+#homepride-before-after .hpba-heading {
+    padding: 0 2% 35px;
+}
+
+#homepride-before-after .hpba-label {
+    display: block;
+    margin-bottom: 17px;
+    color: #f5222d;
+    font-size: 26px;
+    font-weight: bold;
+}
+
+#homepride-before-after .hpba-title {
+    margin: 0;
+    color: #191919;
+    font-size: clamp(32px, 3.55vw, 62px);
+    line-height: 1.12;
+    font-weight: bold;
+    letter-spacing: -1.3px;
+}
+
+#homepride-before-after .hpba-dots {
+    margin-top: 8px;
+    color: #222;
+    font-size: 20px;
+}
+
+#homepride-before-after .hpba-frame {
+    position: relative;
+    width: 100%;
+    height: clamp(300px, 26.4vw, 510px);
+    overflow: hidden;
+    background: #eee;
+}
+
+#homepride-before-after .hpba-fallback,
+#homepride-before-after .hpba-canvas {
+    position: absolute;
+    inset: 0;
+    width: 100%;
+    height: 100%;
+    display: block;
+}
+
+#homepride-before-after .hpba-fallback {
+    object-fit: cover;
+    object-position: center;
+}
+
+#homepride-before-after .hpba-canvas {
+    z-index: 2;
+}
+
+/* ----- Tablet ----- */
+
+@media (max-width: 991px) {
+    #homepride-before-after .hpba-heading {
+        padding: 15px 3% 40px;
+    }
+
+    #homepride-before-after .hpba-title {
+        font-size: clamp(30px, 5vw, 46px);
+        letter-spacing: -.7px;
+    }
+
+    #homepride-before-after .hpba-frame {
+        height: 380px;
+    }
+}
+
+/* ----- Mobile ----- */
+
+@media (max-width: 575px) {
+    #homepride-before-after .hpba-heading {
+        padding: 15px 18px 32px;
+    }
+
+    #homepride-before-after .hpba-label {
+        font-size: 19px;
+    }
+
+    #homepride-before-after .hpba-title {
+        font-size: 29px;
+        line-height: 1.2;
+    }
+
+    #homepride-before-after .hpba-frame {
+        height: 260px;
+    }
+}

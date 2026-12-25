@@ -1,0 +1,201 @@
+/* ==========================================================
+   HOME PRIDE - EPOXY REMOVER PAGE
+   Scoped CSS Module. Global design tokens used when present.
+   Reference: uploaded Epoxy Remover Chemical screenshot.
+   ========================================================== */
+
+.page {
+  width: 100%;
+  min-height: 100vh;
+  overflow-x: clip;
+  background: var(--color-bg, #fff);
+  color: var(--color-text, #111);
+  font-family: var(--font-body, "Raleway", sans-serif);
+  font-size: var(--font-size-sm, 14px);
+  line-height: var(--line-height-body, 1.7);
+}
+
+.page * { box-sizing: border-box; }
+
+.container {
+  width: 100%;
+  max-width: var(--container-wide, 1440px);
+  margin-inline: auto;
+  padding-inline: var(--container-padding, 32px);
+}
+
+/* 01 — Two-column hero */
+.intro {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
+  gap: clamp(35px, 4vw, 65px);
+  align-items: start;
+  padding-top: clamp(30px, 3vw, 44px);
+}
+
+.introContent { min-width: 0; }
+
+.pageTitle,
+.introContent h2,
+.details h2 {
+  margin: 0;
+  color: var(--color-text, #111);
+  font-family: var(--font-heading, "Abel", sans-serif);
+  font-weight: var(--font-weight-normal, 400);
+  letter-spacing: var(--letter-spacing-normal, 0);
+}
+
+.pageTitle {
+  font-size: clamp(30px, 2.65vw, 43px);
+  line-height: var(--line-height-heading, 1.3);
+}
+
+.titleLine {
+  display: block;
+  width: 62px;
+  margin-block: 22px 24px;
+  border-top: 1px dotted var(--color-text, #111);
+}
+
+.introContent p {
+  margin: 0 0 21px;
+  font-size: clamp(13px, 0.95vw, 16px);
+  line-height: 1.85;
+}
+
+.introContent strong {
+  font-weight: var(--font-weight-bold, 700);
+}
+
+.introContent h2 {
+  margin-top: 24px;
+  margin-bottom: 22px;
+  font-size: clamp(27px, 2.2vw, 35px);
+  line-height: 1.3;
+}
+
+.introImage {
+  min-width: 0;
+  width: 100%;
+  aspect-ratio: 717 / 571;
+  overflow: hidden;
+  background: var(--color-light-bg, #f9fafb);
+}
+
+.coverImage {
+  display: block;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  object-position: center;
+}
+
+/* 02 — Four-column product gallery */
+.productsSection {
+  margin-top: clamp(42px, 4vw, 64px);
+}
+
+.productGrid {
+  display: grid;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  column-gap: clamp(20px, 3.5vw, 56px);
+  row-gap: clamp(30px, 3vw, 46px);
+}
+
+.productCard {
+  min-width: 0;
+  text-align: center;
+}
+
+.productImageBox {
+  position: relative;
+  width: 100%;
+  aspect-ratio: var(--product-image-ratio, 1 / 1);
+  overflow: hidden;
+  border: var(--card-border, 1px solid #e5e7eb);
+  background: var(--card-bg, #fff);
+}
+
+.productImage {
+  object-fit: var(--product-image-fit, contain);
+  object-position: center;
+}
+
+.productName {
+  margin: 13px 0 0;
+  color: var(--color-text, #111);
+  font-family: var(--font-heading, "Abel", sans-serif);
+  font-weight: var(--font-weight-normal, 400);
+  font-size: clamp(16px, 1.2vw, 19px);
+  line-height: 1.5;
+  overflow-wrap: anywhere;
+}
+
+/* 03 — Benefits / applications */
+.details {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: clamp(35px, 5vw, 100px);
+  margin-top: clamp(100px, 11vw, 170px);
+  padding-bottom: clamp(65px, 7vw, 120px);
+}
+
+.detailColumn { min-width: 0; }
+
+.details h2 {
+  margin-bottom: 27px;
+  font-size: clamp(26px, 2.1vw, 35px);
+  line-height: 1.35;
+}
+
+.details p,
+.details li {
+  font-size: clamp(13px, 0.98vw, 16px);
+  line-height: 1.83;
+}
+
+.details p { margin: 0 0 20px; }
+.details p:last-child { margin-top: 20px; }
+.details ol {
+  list-style: decimal;
+  margin: 0;
+  padding-left: 20px;
+}
+.details li { padding-left: 0; }
+
+/* Tablet */
+@media (max-width: 1024px) {
+  .intro { gap: 30px; }
+  .productGrid { column-gap: 20px; }
+  .introContent p { margin-bottom: 15px; }
+  .introContent h2 { margin-top: 20px; margin-bottom: 15px; }
+  .details { margin-top: 100px; }
+}
+
+/* Tablet portrait and wide phones */
+@media (max-width: 760px) {
+  .container { padding-inline: var(--container-padding, 16px); }
+  .intro { grid-template-columns: minmax(0, 1fr); gap: 24px; }
+  .introImage { max-width: 100%; }
+  .productGrid { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 30px 16px; }
+  .productsSection { margin-top: 36px; }
+  .details { grid-template-columns: minmax(0, 1fr); gap: 42px; margin-top: 80px; }
+}
+
+/* Compact mobile */
+@media (max-width: 480px) {
+  .intro { padding-top: 24px; }
+  .pageTitle { font-size: 32px; }
+  .introContent h2 { font-size: 27px; }
+  .titleLine { margin-block: 15px 18px; }
+  .productGrid { column-gap: 12px; row-gap: 24px; }
+  .productName { font-size: 15px; margin-top: 9px; }
+  .details { margin-top: 65px; }
+  .details h2 { font-size: 27px; margin-bottom: 18px; }
+}
+
+/* Extremely narrow screens */
+@media (max-width: 340px) {
+  .productGrid { grid-template-columns: 1fr; }
+  .productImageBox { max-width: 290px; margin-inline: auto; }
+}
