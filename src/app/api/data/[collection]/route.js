@@ -41,8 +41,6 @@ export async function GET(_request, context) {
       ? { 'Cache-Control': 'private, no-store' }
       : {
           'Cache-Control': 'public, max-age=60, s-maxage=3600, stale-while-revalidate=86400',
-          'CDN-Cache-Control': 'public, s-maxage=3600, stale-while-revalidate=86400',
-          'Vercel-CDN-Cache-Control': 'public, s-maxage=3600, stale-while-revalidate=86400',
         };
   if (dbErr) {
     headers['X-DB-Error'] = dbErr.slice(0, 200);

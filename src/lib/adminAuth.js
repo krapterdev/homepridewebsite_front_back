@@ -58,7 +58,7 @@ export async function authenticateUser(email, password) {
   const normalizedEmail = String(email || '').trim().toLowerCase();
   const passHash = hashPassword(String(password || ''));
   const { rows } = await query(
-    `SELECT id, email, name, role, password_hash FROM app_users WHERE LOWER(email) = $1 LIMIT 1`,
+    `SELECT id, email, name, role, password_hash FROM app_users WHERE LOWER(email) = ? LIMIT 1`,
     [normalizedEmail]
   );
   if (rows.length === 0) return null;

@@ -13,14 +13,14 @@ import image1031 from "./assets/product-6.webp";
 import imageBlock from "./assets/product-7.webp";
 import imagePU from "./assets/product-8.webp";
 
-import bag999 from "./assets/bag-1.png";
-import bag1001 from "./assets/bag-2.png";
-import bag1002 from "./assets/bag-3.png";
-import bag1011 from "./assets/bag-4.png";
-import bag1021 from "./assets/bag-5.png";
-import bag1031 from "./assets/bag-6.png";
-import bagBlock from "./assets/bag-7.png";
-import bagPU from "./assets/bag-8.png";
+import bag999 from "./assets/bag-1.webp";
+import bag1001 from "./assets/bag-2.webp";
+import bag1002 from "./assets/bag-3.webp";
+import bag1011 from "./assets/bag-4.webp";
+import bag1021 from "./assets/bag-5.webp";
+import bag1031 from "./assets/bag-6.webp";
+import bagBlock from "./assets/bag-7.webp";
+import bagPU from "./assets/bag-8.webp";
 
 const BANNER = "/uploads/site/166d84-adhesive-coverage-calculator-2048x577.webp";
 const NOTE_IMAGE = "/uploads/site/5f703c-home-1-1.webp";

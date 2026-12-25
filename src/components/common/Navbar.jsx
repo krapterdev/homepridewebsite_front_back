@@ -325,13 +325,15 @@ export default function Navbar({ menuProducts = [], categories = [], colorShades
           <Link prefetch={false} className="hp-contact" href="/tile-adhesive-homepride-contact-us">Contact Us</Link>
         </nav>
       </header>
-      <HomePridePdfViewer
-        open={pdfOpen}
-        activeIndex={activePdfIndex}
-        onFileChange={setActivePdfIndex}
-        onClose={() => setPdfOpen(false)}
-        files={activeColourLinks}
-      />
+      {pdfOpen && (
+        <HomePridePdfViewer
+          open={pdfOpen}
+          activeIndex={activePdfIndex}
+          onFileChange={setActivePdfIndex}
+          onClose={() => setPdfOpen(false)}
+          files={activeColourLinks}
+        />
+      )}
     </>
   );
 }

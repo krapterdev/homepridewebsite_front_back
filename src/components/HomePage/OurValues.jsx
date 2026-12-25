@@ -1,6 +1,6 @@
 import React from "react";
 import "./OurValues.css";
-const OurValuesImg = '/our-values.jpg';
+const OurValuesImg = '/our-values.webp';
 
 const OurValues = () => {
   return (

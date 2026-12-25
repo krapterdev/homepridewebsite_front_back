@@ -1,21 +1,15 @@
-const SUPABASE_PUBLIC_BASE =
-  'https://bxpwnxnsbhzihjyswura.supabase.co/storage/v1/object/public/homepridebucket';
-
 /** @type {import('next').NextConfig} */
 const nextConfig = {
   devIndicators: false,
   compress: true,
   poweredByHeader: false,
+  serverExternalPackages: ['mysql2', 'sharp'],
   images: {
     unoptimized: true,
+    formats: ['image/webp'],
   },
   async redirects() {
     return [
-      {
-        source: '/api/media/:path*',
-        destination: `${SUPABASE_PUBLIC_BASE}/:path*`,
-        permanent: true,
-      },
       { source: '/banners/desktop/new-1-1.png', destination: '/banners/desktop/new-1-1.webp', permanent: true },
       { source: '/banners/desktop/fddfdfnew-1-1.png', destination: '/banners/desktop/fddfdfnew-1-1.webp', permanent: true },
       { source: '/products/wallcare.png', destination: '/products/wallcare.webp', permanent: true },
@@ -26,29 +20,48 @@ const nextConfig = {
       { source: '/products/cleaning.png', destination: '/products/cleaning.webp', permanent: true },
       { source: '/after.png', destination: '/after.webp', permanent: true },
       { source: '/before.png', destination: '/before.webp', permanent: true },
+      { source: '/our-values.jpg', destination: '/our-values.webp', permanent: true },
       { source: '/project/aims.png', destination: '/project/aims.webp', permanent: true },
+      { source: '/project/dps-school.jpg', destination: '/project/dps-school.webp', permanent: true },
+      { source: '/project/gtb-hospital.jpg', destination: '/project/gtb-hospital.webp', permanent: true },
       { source: '/clients/IIT.png', destination: '/clients/IIT.webp', permanent: true },
       { source: '/clients/Gail.png', destination: '/clients/Gail.webp', permanent: true },
       { source: '/clients/NBCC.png', destination: '/clients/NBCC.webp', permanent: true },
+      { source: '/clients/Bhai-Veer-Singh-Sadan.png', destination: '/clients/Bhai-Veer-Singh-Sadan.webp', permanent: true },
+      { source: '/clients/Delhi-Metro.png', destination: '/clients/Delhi-Metro.webp', permanent: true },
+      { source: '/clients/Firoz-Shah-Kotla.png', destination: '/clients/Firoz-Shah-Kotla.webp', permanent: true },
       { source: '/uploads/site/6a68fc-ChatGPT-Image-Aug-3-2026-06_09_58-PM-768x512.png', destination: '/uploads/site/6a68fc-ChatGPT-Image-Aug-3-2026-06_09_58-PM-768x512.webp', permanent: true },
       { source: '/uploads/site/5a9f91-ChatGPT-Image-Aug-3-2026-05_25_36-PM-768x512.png', destination: '/uploads/site/5a9f91-ChatGPT-Image-Aug-3-2026-05_25_36-PM-768x512.webp', permanent: true },
       { source: '/uploads/site/93f315-ChatGPT-Image-Aug-10-2026-04_41_56-PM-768x512.png', destination: '/uploads/site/93f315-ChatGPT-Image-Aug-10-2026-04_41_56-PM-768x512.webp', permanent: true },
+      { source: '/uploads/site/010683-Tile-Adhesive-Manufacturer-in-Ghaziabad-768x512.jpg', destination: '/uploads/site/010683-Tile-Adhesive-Manufacturer-in-Ghaziabad-768x512.webp', permanent: true },
+      { source: '/uploads/site/0d82c8-Best-Tile-Adhesive-for-Bathroom-Tiles-A-Wall-and-Floor-Guide-2-768x512.jpg', destination: '/uploads/site/0d82c8-Best-Tile-Adhesive-for-Bathroom-Tiles-A-Wall-and-Floor-Guide-2-768x512.webp', permanent: true },
+      { source: '/uploads/site/020e4a-Epoxy-Joint-Grout-Part-3-Bucket-1-720x480.png', destination: '/uploads/site/020e4a-Epoxy-Joint-Grout-Part-3-Bucket-1-720x480.webp', permanent: true },
+      { source: '/uploads/site/ccdb52-Epoxy-Joint-Grout-Part-2-Bucket-1-720x480.png', destination: '/uploads/site/ccdb52-Epoxy-Joint-Grout-Part-2-Bucket-1-720x480.webp', permanent: true },
+      { source: '/uploads/site/babdc5-AJ-POP-UP-4-1.png', destination: '/uploads/site/babdc5-AJ-POP-UP-4-1.webp', permanent: true },
     ];
   },
   async headers() {
-    const staticAssetHeaders = [
+    const immutableHeaders = [
+      { key: 'Cache-Control', value: 'public, max-age=31536000, immutable' },
+    ];
+    const pdfHeaders = [
       { key: 'Cache-Control', value: 'public, max-age=2592000, stale-while-revalidate=86400' },
+      { key: 'Accept-Ranges', value: 'bytes' },
     ];
     return [
-      { source: '/uploads/:path*', headers: staticAssetHeaders },
-      { source: '/pdf/:path*', headers: staticAssetHeaders },
-      { source: '/products/:path*', headers: staticAssetHeaders },
-      { source: '/banners/:path*', headers: staticAssetHeaders },
-      { source: '/project/:path*', headers: staticAssetHeaders },
-      { source: '/clients/:path*', headers: staticAssetHeaders },
-      { source: '/solutions/:path*', headers: staticAssetHeaders },
-      { source: '/aboutusimg/:path*', headers: staticAssetHeaders },
-      { source: '/about/:path*', headers: staticAssetHeaders },
+      { source: '/uploads/:path*', headers: immutableHeaders },
+      { source: '/products/:path*', headers: immutableHeaders },
+      { source: '/banners/:path*', headers: immutableHeaders },
+      { source: '/project/:path*', headers: immutableHeaders },
+      { source: '/clients/:path*', headers: immutableHeaders },
+      { source: '/solutions/:path*', headers: immutableHeaders },
+      { source: '/aboutusimg/:path*', headers: immutableHeaders },
+      { source: '/about/:path*', headers: immutableHeaders },
+      { source: '/epoxy-remover/:path*', headers: immutableHeaders },
+      { source: '/grout-filler/:path*', headers: immutableHeaders },
+      { source: '/tile-solution/:path*', headers: immutableHeaders },
+      { source: '/:file*.webp', headers: immutableHeaders },
+      { source: '/pdf/:path*', headers: pdfHeaders },
     ];
   },
   turbopack: {},

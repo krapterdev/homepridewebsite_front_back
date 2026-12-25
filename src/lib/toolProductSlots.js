@@ -163,5 +163,5 @@ export function resolveMediaSrc(img) {
   if (img.startsWith('http://') || img.startsWith('https://') || img.startsWith('/')) {
     return img;
   }
-  return `https://bxpwnxnsbhzihjyswura.supabase.co/storage/v1/object/public/homepridebucket/${img}`;
+  return `/api/media/${img.replace(/^\/+/, '')}`;
 }

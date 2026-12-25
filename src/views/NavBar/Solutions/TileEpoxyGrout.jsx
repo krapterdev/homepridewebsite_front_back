@@ -20,12 +20,12 @@ const groutProducts = [
   },
   {
     id: 4,
-    image: "/uploads/site/ccdb52-Epoxy-Joint-Grout-Part-2-Bucket-1-720x480.png",
+    image: "/uploads/site/ccdb52-Epoxy-Joint-Grout-Part-2-Bucket-1-720x480.webp",
     title: "Home Pride Epoxy Grout Joint Filler – 2 Part",
   },
   {
     id: 5,
-    image: "/uploads/site/020e4a-Epoxy-Joint-Grout-Part-3-Bucket-1-720x480.png",
+    image: "/uploads/site/020e4a-Epoxy-Joint-Grout-Part-3-Bucket-1-720x480.webp",
     title: "Home Pride Epoxy Grout Joint Filler – 3 Part",
   },
   {

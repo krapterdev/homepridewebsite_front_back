@@ -2,10 +2,10 @@ import React from "react";
 import "./OurClients.css";
 const NBCCImg = "/clients/NBCC.webp";
 const IITImg = "/clients/IIT.webp";
-const FirozImg = "/clients/Firoz-Shah-Kotla.png";
+const FirozImg = "/clients/Firoz-Shah-Kotla.webp";
 const GAILImg = "/clients/Gail.webp";
-const BhaiImg = "/clients/Bhai-Veer-Singh-Sadan.png";
-const DMImg = "/clients/Delhi-Metro.png";
+const BhaiImg = "/clients/Bhai-Veer-Singh-Sadan.webp";
+const DMImg = "/clients/Delhi-Metro.webp";
 
 const imgSrc = (img) => (typeof img === "string" ? img : img?.src || "");
 

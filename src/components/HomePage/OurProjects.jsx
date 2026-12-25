@@ -3,9 +3,9 @@
 import React, { useState, useEffect, useRef } from "react";
 import "./OurProjects.css";
 
-const dpsSchoolImg = "/project/dps-school.jpg";
+const dpsSchoolImg = "/project/dps-school.webp";
 const aimsImg = "/project/aims.webp";
-const gtbHospitalImg = "/project/gtb-hospital.jpg";
+const gtbHospitalImg = "/project/gtb-hospital.webp";
 const iitCampusImg = "/project/IIT-CAMPUS.webp";
 const nbccImg = "/project/NBCC.webp";
 const rpsSchoolImg = "/project/RPS-SCHOOL.webp";
@@ -472,7 +472,7 @@ const OurProjects = ({ projects }) => {
                                             src={imgSrc(project.image)}
                                             alt={project.alt || project.name}
                                             draggable={false}
-                                            loading="eager"
+                                            loading="lazy"
                                          decoding="async"/>
                                         <h3 className="gtp-card-title">{project.name}</h3>
                                     </article>

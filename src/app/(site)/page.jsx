@@ -33,8 +33,43 @@ export default async function HomePage() {
     readCollection('blogs'),
   ]);
 
+  const activeFirstBanner = [...heroBanners]
+    .filter((b) => b && b.isActive !== false)
+    .sort((a, b) => (a.sortOrder ?? 0) - (b.sortOrder ?? 0))[0];
+
+  const mobileHeroSrc = activeFirstBanner?.mobile || activeFirstBanner?.tablet || activeFirstBanner?.desktop;
+  const tabletHeroSrc = activeFirstBanner?.tablet || activeFirstBanner?.desktop;
+  const desktopHeroSrc = activeFirstBanner?.desktop;
+
   return (
     <>
+      {mobileHeroSrc && (
+        <link
+          rel="preload"
+          as="image"
+          href={mobileHeroSrc}
+          media="(max-width: 760px)"
+          fetchPriority="high"
+        />
+      )}
+      {tabletHeroSrc && (
+        <link
+          rel="preload"
+          as="image"
+          href={tabletHeroSrc}
+          media="(min-width: 761px) and (max-width: 1024px)"
+          fetchPriority="high"
+        />
+      )}
+      {desktopHeroSrc && (
+        <link
+          rel="preload"
+          as="image"
+          href={desktopHeroSrc}
+          media="(min-width: 1025px)"
+          fetchPriority="high"
+        />
+      )}
       <h1 className="hp-sr-only">Home Pride</h1>
       <HeroSection slides={heroBanners} />
       <OurSolution solutions={solutions} />

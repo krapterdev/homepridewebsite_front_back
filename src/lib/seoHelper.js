@@ -78,7 +78,7 @@ export async function buildPageMetadata(pagePath, fallback = {}) {
           url: ogImage,
           width: 1200,
           height: 630,
-          type: 'image/png',
+          type: 'image/webp',
         },
       ],
     },

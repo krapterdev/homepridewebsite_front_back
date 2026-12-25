@@ -1,6 +1,8 @@
 import { NextResponse } from 'next/server';
-import { uploadAsset } from '@/lib/s3';
+import { uploadAsset } from '@/lib/storage';
 import { getSessionUser } from '@/lib/adminAuth';
+
+export const runtime = 'nodejs';
 
 export async function POST(request) {
   const user = await getSessionUser();
@@ -29,6 +31,6 @@ export async function POST(request) {
 
     return NextResponse.json(result, { status: 201 });
   } catch (err) {
-    return NextResponse.json({ error: err.message || 'Upload failed' }, { status: 500 });
+    return NextResponse.json({ error: err.message || 'Upload failed' }, { status: 400 });
   }
 }

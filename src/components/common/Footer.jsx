@@ -59,7 +59,7 @@ const Footer = () => {
           title="Chat with us"
         >
           <img
-            src="/uploads/site/babdc5-AJ-POP-UP-4-1.png"
+            src="/uploads/site/babdc5-AJ-POP-UP-4-1.webp"
             alt="Chat with Home Pride"
             width="120"
             height="120"

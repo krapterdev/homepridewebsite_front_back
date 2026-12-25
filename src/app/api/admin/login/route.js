@@ -16,12 +16,15 @@ export async function POST(request) {
       return NextResponse.json({ error: 'Invalid email or password' }, { status: 401 });
     }
 
+    const forwardedProto = request.headers.get('x-forwarded-proto') || '';
+    const isHttps =
+      forwardedProto.includes('https') || request.url.startsWith('https://');
     const token = createSessionToken(user);
     const response = NextResponse.json({ authenticated: true, user });
     response.cookies.set(ADMIN_COOKIE_NAME, token, {
       httpOnly: true,
       sameSite: 'lax',
-      secure: process.env.NODE_ENV === 'production',
+      secure: isHttps,
       path: '/',
       maxAge: 60 * 60 * 24 * 7,
     });

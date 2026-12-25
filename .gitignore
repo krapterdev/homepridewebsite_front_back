@@ -25,12 +25,12 @@ dist-ssr
 
 *:Zone.Identifier
 
+# Next.js / build artifacts
 .next
 .open-next
 .wrangler
 .env*.local
 
-.next
-.open-next
-.wrangler
-.env*.local
+# Hostinger runtime uploads (keep folder tracked, ignore uploaded files)
+storage/uploads/*
+!storage/uploads/.gitkeep

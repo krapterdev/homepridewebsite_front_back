@@ -5,25 +5,21 @@
   "type": "module",
   "scripts": {
     "dev": "next dev -p 3333",
-    "build": "opennextjs-cloudflare build",
+    "build": "next build",
     "next-build": "next build",
-    "start": "next start -p 3333",
-    "lint": "eslint .",
-    "cf-build": "opennextjs-cloudflare build",
-    "deploy": "opennextjs-cloudflare build && wrangler deploy"
+    "start": "next start",
+    "lint": "eslint ."
   },
   "dependencies": {
-    "@aws-sdk/client-s3": "^3.1189.0",
-    "@aws-sdk/s3-request-presigner": "^3.1189.0",
-    "@opennextjs/cloudflare": "^1.21.2",
     "dompurify": "^3.5.1",
     "lucide-react": "^1.78.0",
+    "mysql2": "^3.14.0",
     "next": "^16.5.1",
     "nodemailer": "^10.6.7",
-    "pg": "^8.23.1",
     "react": "^19.3.1",
     "react-dom": "^19.3.1",
     "react-pdf": "^10.5.0",
+    "sharp": "^0.34.5",
     "xlsx": "^0.18.5"
   },
   "devDependencies": {
@@ -32,7 +28,6 @@
     "@types/react-dom": "^19.3.0",
     "eslint": "^10.13.0",
     "eslint-plugin-react-hooks": "^7.1.1",
-    "globals": "^17.13.0",
-    "wrangler": "^4.176.0"
+    "globals": "^17.13.0"
   }
 }

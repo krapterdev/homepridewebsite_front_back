@@ -542,7 +542,7 @@ export default function AdminPage() {
     if (data.pendingApproval) {
       setNotice({ type: 'ok', text: 'Updated successfully! Changes have been recorded.' });
     } else {
-      setNotice({ type: 'ok', text: 'Saved to PostgreSQL database successfully.' });
+      setNotice({ type: 'ok', text: 'Saved to MySQL database successfully.' });
     }
 
     setModalOpen(false);
