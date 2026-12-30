@@ -370,19 +370,36 @@ export default function AdminPage() {
     checkSession();
   }, [checkSession]);
 
+  const fetchFreshCollection = useCallback(async (collection) => {
+    const res = await fetch(`/api/data/${collection}?fresh=1&_t=${Date.now()}`, {
+      cache: 'no-store',
+      headers: { 'Cache-Control': 'no-cache' },
+    });
+    const dbErr = res.headers.get('X-DB-Error');
+    let data = {};
+    try {
+      data = await res.json();
+    } catch {
+      data = {};
+    }
+    if (!res.ok) {
+      throw new Error(data.error || `Failed to load ${collection} (${res.status})`);
+    }
+    if (dbErr) {
+      throw new Error(`Database error: ${dbErr}`);
+    }
+    return Array.isArray(data.items) ? data.items : [];
+  }, []);
+
   const loadCollection = useCallback(async (collection) => {
     setItems([]);
     setLoading(true);
     try {
       if (collection === 'toolProducts') {
-        const [prodRes, setRes] = await Promise.all([
-          fetch('/api/data/products'),
-          fetch('/api/data/siteSettings'),
+        const [prods, settingsList] = await Promise.all([
+          fetchFreshCollection('products'),
+          fetchFreshCollection('siteSettings'),
         ]);
-        const prodData = await prodRes.json();
-        const setData = await setRes.json();
-        const prods = Array.isArray(prodData.items) ? prodData.items : [];
-        const settingsList = Array.isArray(setData.items) ? setData.items : [];
         const savedRow = settingsList.find((x) => x.key === 'tool_products');
         const savedVal = savedRow?.value && typeof savedRow.value === 'object' ? savedRow.value : {};
         setAllProductsList(prods);
@@ -390,17 +407,14 @@ export default function AdminPage() {
         setItems(TOOL_PRODUCT_SLOTS);
         return;
       }
-      const res = await fetch(`/api/data/${collection}`);
-      const data = await res.json();
-      const loaded = Array.isArray(data.items) ? data.items : [];
+      const loaded = await fetchFreshCollection(collection);
       if (collection === 'products') {
         loaded.sort(
           (a, b) =>
             new Date(b.createdAt || 0).getTime() - new Date(a.createdAt || 0).getTime()
         );
-        fetch('/api/data/categories')
-          .then((r) => r.json())
-          .then((d) => setDbCategories(Array.isArray(d.items) ? d.items : []))
+        fetchFreshCollection('categories')
+          .then((d) => setDbCategories(d))
           .catch(() => {});
       }
       if (collection === 'blogs') {
@@ -408,18 +422,18 @@ export default function AdminPage() {
           (a, b) =>
             new Date(b.createdAt || 0).getTime() - new Date(a.createdAt || 0).getTime()
         );
-        fetch('/api/data/blogCategories')
-          .then((r) => r.json())
-          .then((d) => setDbBlogCategories(Array.isArray(d.items) ? d.items : []))
+        fetchFreshCollection('blogCategories')
+          .then((d) => setDbBlogCategories(d))
           .catch(() => {});
       }
       setItems(loaded);
-    } catch {
+    } catch (err) {
       setItems([]);
+      setNotice({ type: 'warn', text: err?.message || `Failed to load ${collection}.` });
     } finally {
       setLoading(false);
     }
-  }, []);
+  }, [fetchFreshCollection]);
 
   useEffect(() => {
     if (session.user) {
@@ -527,34 +541,68 @@ export default function AdminPage() {
       : `/api/data/${activeTab}/${encodeURIComponent(editingId)}`;
     const method = isCreating ? 'POST' : 'PUT';
 
-    const res = await fetch(url, {
-      method,
-      headers: { 'Content-Type': 'application/json' },
-      body: JSON.stringify(payload),
-    });
-    const data = await res.json();
+    try {
+      const res = await fetch(url, {
+        method,
+        cache: 'no-store',
+        headers: { 'Content-Type': 'application/json', 'Cache-Control': 'no-cache' },
+        body: JSON.stringify(payload),
+      });
+      let data = {};
+      try {
+        data = await res.json();
+      } catch {
+        data = {};
+      }
 
-    if (!res.ok) {
-      setSaveError(data.error || 'Failed to save');
-      return;
+      if (!res.ok) {
+        setSaveError(data.error || `Failed to save (${res.status})`);
+        return;
+      }
+
+      if (data.pendingApproval) {
+        setNotice({ type: 'ok', text: 'Updated successfully! Changes have been recorded.' });
+      } else {
+        setNotice({ type: 'ok', text: 'Saved to MySQL database successfully.' });
+        if (data.item) {
+          setItems((prev) =>
+            isCreating
+              ? [data.item, ...prev.filter((x) => String(x.id) !== String(data.item.id))]
+              : prev.map((x) => (String(x.id) === String(data.item.id) ? data.item : x))
+          );
+        }
+      }
+
+      setModalOpen(false);
+      await loadCollection(activeTab);
+    } catch (err) {
+      setSaveError(err?.message || 'Network error while saving.');
     }
-
-    if (data.pendingApproval) {
-      setNotice({ type: 'ok', text: 'Updated successfully! Changes have been recorded.' });
-    } else {
-      setNotice({ type: 'ok', text: 'Saved to MySQL database successfully.' });
-    }
-
-    setModalOpen(false);
-    await loadCollection(activeTab);
   };
 
   const handleDelete = async (id) => {
     if (!window.confirm('Are you sure you want to delete this item?')) return;
-    const res = await fetch(`/api/data/${activeTab}/${encodeURIComponent(id)}`, { method: 'DELETE' });
-    if (res.ok) {
+    try {
+      const res = await fetch(`/api/data/${activeTab}/${encodeURIComponent(id)}`, {
+        method: 'DELETE',
+        cache: 'no-store',
+        headers: { 'Cache-Control': 'no-cache' },
+      });
+      let data = {};
+      try {
+        data = await res.json();
+      } catch {
+        data = {};
+      }
+      if (!res.ok) {
+        setNotice({ type: 'warn', text: data.error || `Delete failed (${res.status}).` });
+        return;
+      }
+      setItems((prev) => prev.filter((item) => String(item.id) !== String(id)));
       setNotice({ type: 'ok', text: 'Item deleted from database.' });
       await loadCollection(activeTab);
+    } catch (err) {
+      setNotice({ type: 'warn', text: err?.message || 'Network error while deleting.' });
     }
   };
 

@@ -3,6 +3,13 @@ import { revalidatePath } from 'next/cache';
 import { createSeoRequest, deleteItem, isValidCollection, readCollection, updateItem } from '@/lib/dataStore';
 import { getSessionUser } from '@/lib/adminAuth';
 
+export const dynamic = 'force-dynamic';
+
+const NO_STORE_HEADERS = {
+  'Cache-Control': 'private, no-store, no-cache, must-revalidate',
+  Pragma: 'no-cache',
+};
+
 function safeRevalidate(collection) {
   if (collection === 'submissions' || collection === 'users' || collection === 'seoRequests') return;
   try {
@@ -15,29 +22,29 @@ function safeRevalidate(collection) {
 export async function PUT(request, context) {
   const { collection, id } = await context.params;
   if (!isValidCollection(collection)) {
-    return NextResponse.json({ error: 'Unknown collection' }, { status: 404 });
+    return NextResponse.json({ error: 'Unknown collection' }, { status: 404, headers: NO_STORE_HEADERS });
   }
 
   const user = await getSessionUser();
   if (!user) {
-    return NextResponse.json({ error: 'Unauthorized' }, { status: 401 });
+    return NextResponse.json({ error: 'Unauthorized' }, { status: 401, headers: NO_STORE_HEADERS });
   }
 
   try {
     const payload = await request.json();
 
     if (user.role === 'seo') {
-      if (collection === 'blogs') {
-        const item = await updateItem('blogs', id, payload);
-        if (!item) return NextResponse.json({ error: 'Item not found' }, { status: 404 });
-        safeRevalidate('blogs');
-        return NextResponse.json({ item });
+      if (collection === 'blogs' || collection === 'blogCategories') {
+        const item = await updateItem(collection, id, payload);
+        if (!item) return NextResponse.json({ error: 'Item not found' }, { status: 404, headers: NO_STORE_HEADERS });
+        safeRevalidate(collection);
+        return NextResponse.json({ item }, { headers: NO_STORE_HEADERS });
       }
 
       if (collection === 'pageSeo' || collection === 'products' || collection === 'projects' || collection === 'siteSettings') {
-        const items = await readCollection(collection);
+        const items = await readCollection(collection, { bypassCache: true });
         const current = items.find((x) => String(x.id) === String(id));
-        if (!current) return NextResponse.json({ error: 'Item not found' }, { status: 404 });
+        if (!current) return NextResponse.json({ error: 'Item not found' }, { status: 404, headers: NO_STORE_HEADERS });
 
         const proposedData =
           collection === 'pageSeo' || collection === 'siteSettings'
@@ -54,50 +61,54 @@ export async function PUT(request, context) {
           currentData: current,
           submittedBy: user.email,
         });
-        return NextResponse.json({ pendingApproval: true, item: req });
+        return NextResponse.json({ pendingApproval: true, item: req }, { headers: NO_STORE_HEADERS });
       }
 
-      return NextResponse.json({ error: 'Forbidden for SEO role' }, { status: 403 });
+      return NextResponse.json({ error: 'Forbidden for SEO role' }, { status: 403, headers: NO_STORE_HEADERS });
     }
 
     if (user.role !== 'admin') {
-      return NextResponse.json({ error: 'Forbidden' }, { status: 403 });
+      return NextResponse.json({ error: 'Forbidden' }, { status: 403, headers: NO_STORE_HEADERS });
     }
 
     const item = await updateItem(collection, id, payload);
     if (!item) {
-      return NextResponse.json({ error: 'Item not found' }, { status: 404 });
+      return NextResponse.json({ error: 'Item not found' }, { status: 404, headers: NO_STORE_HEADERS });
     }
     safeRevalidate(collection);
-    return NextResponse.json({ item });
+    return NextResponse.json({ item }, { headers: NO_STORE_HEADERS });
   } catch (err) {
-    return NextResponse.json({ error: err.message || 'Invalid payload' }, { status: 400 });
+    return NextResponse.json({ error: err.message || 'Invalid payload' }, { status: 400, headers: NO_STORE_HEADERS });
   }
 }
 
 export async function DELETE(_request, context) {
   const { collection, id } = await context.params;
   if (!isValidCollection(collection)) {
-    return NextResponse.json({ error: 'Unknown collection' }, { status: 404 });
+    return NextResponse.json({ error: 'Unknown collection' }, { status: 404, headers: NO_STORE_HEADERS });
   }
 
   const user = await getSessionUser();
   if (!user) {
-    return NextResponse.json({ error: 'Unauthorized' }, { status: 401 });
+    return NextResponse.json({ error: 'Unauthorized' }, { status: 401, headers: NO_STORE_HEADERS });
   }
 
-  if (user.role === 'seo' && collection !== 'blogs') {
-    return NextResponse.json({ error: 'Forbidden for SEO role' }, { status: 403 });
+  if (user.role === 'seo' && collection !== 'blogs' && collection !== 'blogCategories') {
+    return NextResponse.json({ error: 'Forbidden for SEO role' }, { status: 403, headers: NO_STORE_HEADERS });
   }
 
   if (user.role !== 'admin' && user.role !== 'seo') {
-    return NextResponse.json({ error: 'Forbidden' }, { status: 403 });
+    return NextResponse.json({ error: 'Forbidden' }, { status: 403, headers: NO_STORE_HEADERS });
   }
 
-  const ok = await deleteItem(collection, id);
-  if (!ok) {
-    return NextResponse.json({ error: 'Item not found' }, { status: 404 });
+  try {
+    const ok = await deleteItem(collection, id);
+    if (!ok) {
+      return NextResponse.json({ error: 'Item not found' }, { status: 404, headers: NO_STORE_HEADERS });
+    }
+    safeRevalidate(collection);
+    return NextResponse.json({ deleted: id }, { headers: NO_STORE_HEADERS });
+  } catch (err) {
+    return NextResponse.json({ error: err.message || 'Failed to delete item' }, { status: 400, headers: NO_STORE_HEADERS });
   }
-  safeRevalidate(collection);
-  return NextResponse.json({ deleted: id });
 }

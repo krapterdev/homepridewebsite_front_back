@@ -5,6 +5,32 @@ import { resolveMediaFile } from '@/lib/storage';
 
 export const runtime = 'nodejs';
 
+export async function HEAD(request, context) {
+  const { key } = await context.params;
+  const objectKey = Array.isArray(key) ? key.join('/') : String(key || '');
+  if (!objectKey) {
+    return new NextResponse(null, { status: 400 });
+  }
+  const found = await resolveMediaFile(objectKey);
+  if (!found) {
+    return new NextResponse(null, { status: 404 });
+  }
+  const { stat, mimeType } = found;
+  const etag = `"${stat.size.toString(16)}-${Math.floor(stat.mtimeMs).toString(16)}"`;
+  return new NextResponse(null, {
+    status: 200,
+    headers: {
+      'Content-Type': mimeType,
+      'Content-Length': String(stat.size),
+      'Accept-Ranges': 'bytes',
+      'Cache-Control': 'public, max-age=31536000, immutable',
+      'X-Content-Type-Options': 'nosniff',
+      ETag: etag,
+      'Last-Modified': stat.mtime.toUTCString(),
+    },
+  });
+}
+
 export async function GET(request, context) {
   const { key } = await context.params;
   const objectKey = Array.isArray(key) ? key.join('/') : String(key || '');

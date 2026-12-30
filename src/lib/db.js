@@ -18,6 +18,8 @@ function buildPoolConfig() {
       database: decodeURIComponent(u.pathname.replace(/^\/+/, '')),
       waitForConnections: true,
       connectionLimit: Number(process.env.DB_POOL_SIZE || 10),
+      maxIdle: Number(process.env.DB_POOL_SIZE || 10),
+      idleTimeout: 60000,
       queueLimit: 0,
       enableKeepAlive: true,
       keepAliveInitialDelay: 10000,
@@ -47,6 +49,8 @@ function buildPoolConfig() {
     database,
     waitForConnections: true,
     connectionLimit: Number(process.env.DB_POOL_SIZE || 10),
+    maxIdle: Number(process.env.DB_POOL_SIZE || 10),
+    idleTimeout: 60000,
     queueLimit: 0,
     enableKeepAlive: true,
     keepAliveInitialDelay: 10000,
@@ -122,7 +126,8 @@ async function initSchemaAndSeed() {
       updated_at DATETIME NOT NULL DEFAULT CURRENT_TIMESTAMP ON UPDATE CURRENT_TIMESTAMP,
       INDEX idx_products_category (category_slug),
       INDEX idx_products_slug (slug),
-      INDEX idx_products_popularity (popularity)
+      INDEX idx_products_popularity (popularity),
+      INDEX idx_products_pop_created (popularity, created_at)
     ) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_unicode_ci`,
 
     `CREATE TABLE IF NOT EXISTS blogs (
@@ -144,7 +149,8 @@ async function initSchemaAndSeed() {
       updated_at DATETIME NOT NULL DEFAULT CURRENT_TIMESTAMP ON UPDATE CURRENT_TIMESTAMP,
       INDEX idx_blogs_slug (slug),
       INDEX idx_blogs_date (date),
-      INDEX idx_blogs_category_slug (category_slug)
+      INDEX idx_blogs_category_slug (category_slug),
+      INDEX idx_blogs_date_created (date, created_at)
     ) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_unicode_ci`,
 
     `CREATE TABLE IF NOT EXISTS projects (
@@ -172,7 +178,8 @@ async function initSchemaAndSeed() {
       sort_order INT NOT NULL DEFAULT 1,
       is_active TINYINT(1) NOT NULL DEFAULT 1,
       created_at DATETIME NOT NULL DEFAULT CURRENT_TIMESTAMP,
-      INDEX idx_hero_banners_sort (sort_order)
+      INDEX idx_hero_banners_sort (sort_order),
+      INDEX idx_hero_banners_sort_created (sort_order, created_at)
     ) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_unicode_ci`,
 
     `CREATE TABLE IF NOT EXISTS solutions (
@@ -236,7 +243,8 @@ async function initSchemaAndSeed() {
       reviewed_by VARCHAR(191) DEFAULT '',
       created_at DATETIME NOT NULL DEFAULT CURRENT_TIMESTAMP,
       reviewed_at DATETIME NULL,
-      INDEX idx_seo_req_status (status)
+      INDEX idx_seo_req_status (status),
+      INDEX idx_seo_req_created (created_at)
     ) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_unicode_ci`,
 
     `CREATE TABLE IF NOT EXISTS app_users (

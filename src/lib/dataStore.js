@@ -33,6 +33,7 @@ const CACHEABLE_COLLECTIONS = new Set([
 
 const CACHE_TTL_MS = 5 * 60 * 1000;
 const collectionCache = new Map();
+const inFlightCollections = new Map();
 const settingCache = new Map();
 const pageSeoCache = new Map();
 let lastDbError = '';
@@ -323,28 +324,44 @@ async function fetchCollectionFromDb(name) {
   }
 }
 
-export async function readCollection(name) {
+export async function readCollection(name, options = {}) {
   if (!isValidCollection(name)) throw new Error(`Invalid collection: ${name}`);
 
-  const isCacheable = CACHEABLE_COLLECTIONS.has(name);
+  const bypassCache = Boolean(options?.bypassCache);
+  const isCacheable = CACHEABLE_COLLECTIONS.has(name) && !bypassCache;
   const cached = isCacheable ? collectionCache.get(name) : null;
   if (cached && Date.now() - cached.ts < CACHE_TTL_MS) {
     return cached.data;
   }
 
-  try {
-    const data = await fetchCollectionFromDb(name);
-    lastDbError = '';
-    if (isCacheable) {
-      collectionCache.set(name, { data, ts: Date.now() });
-    }
-    return data;
-  } catch (err) {
-    lastDbError = String(err?.message || err);
-    console.error(`[dataStore] readCollection(${name}) failed:`, lastDbError);
-    if (cached) return cached.data;
-    return [];
+  if (!bypassCache && inFlightCollections.has(name)) {
+    return inFlightCollections.get(name);
   }
+
+  const loadPromise = (async () => {
+    try {
+      const data = await fetchCollectionFromDb(name);
+      lastDbError = '';
+      if (CACHEABLE_COLLECTIONS.has(name)) {
+        collectionCache.set(name, { data, ts: Date.now() });
+      }
+      return data;
+    } catch (err) {
+      lastDbError = String(err?.message || err);
+      console.error(`[dataStore] readCollection(${name}) failed:`, lastDbError);
+      if (!bypassCache && cached) return cached.data;
+      return [];
+    } finally {
+      if (!bypassCache) {
+        inFlightCollections.delete(name);
+      }
+    }
+  })();
+
+  if (!bypassCache) {
+    inFlightCollections.set(name, loadPromise);
+  }
+  return loadPromise;
 }
 
 export async function getSiteSetting(key) {
@@ -431,6 +448,7 @@ export async function createItem(name, payload) {
         ]
       );
       const row = await fetchRowById('products', id);
+      invalidateCollectionCache(name);
       return row ? mapProduct(row) : null;
     }
     case 'categories': {
@@ -482,6 +500,7 @@ export async function createItem(name, payload) {
         ]
       );
       const row = await fetchRowById('blogs', id);
+      invalidateCollectionCache(name);
       return row ? mapBlog(row) : null;
     }
     case 'projects': {
@@ -673,6 +692,7 @@ export async function updateItem(name, id, payload) {
         ]
       );
       const row = await fetchRowById('products', id);
+      invalidateCollectionCache(name);
       return row ? mapProduct(row) : null;
     }
     case 'categories': {
@@ -763,6 +783,7 @@ export async function updateItem(name, id, payload) {
         ]
       );
       const row = await fetchRowById('blogs', id);
+      invalidateCollectionCache(name);
       return row ? mapBlog(row) : null;
     }
     case 'projects': {
@@ -972,6 +993,7 @@ export async function deleteItem(name, id) {
   if (!table) throw new Error(`Unsupported delete for ${name}`);
   const keyCol = name === 'siteSettings' ? '`key`' : 'id';
   const result = await query(`DELETE FROM ${table} WHERE ${keyCol} = ?`, [id]);
+  invalidateCollectionCache(name);
   return result.rowCount > 0;
 }
 
@@ -1036,5 +1058,6 @@ export async function reviewSeoRequest(id, action, reviewerEmail) {
     [newStatus, reviewerEmail, id]
   );
   const updated = await fetchRowById('seo_change_requests', id);
+  invalidateCollectionCache('seoRequests');
   return updated ? mapSeoRequest(updated) : null;
 }

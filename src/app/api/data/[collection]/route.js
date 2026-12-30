@@ -17,28 +17,38 @@ function safeRevalidate(collection) {
   }
 }
 
-export async function GET(_request, context) {
+const NO_STORE_HEADERS = {
+  'Cache-Control': 'private, no-store, no-cache, must-revalidate',
+  Pragma: 'no-cache',
+};
+
+export async function GET(request, context) {
   const { collection } = await context.params;
   if (!isValidCollection(collection)) {
-    return NextResponse.json({ error: 'Unknown collection' }, { status: 404 });
+    return NextResponse.json({ error: 'Unknown collection' }, { status: 404, headers: NO_STORE_HEADERS });
   }
 
+  const user = await getSessionUser();
   if (PRIVATE_COLLECTIONS.has(collection)) {
-    const user = await getSessionUser();
     if (!user) {
-      return NextResponse.json({ error: 'Unauthorized' }, { status: 401 });
+      return NextResponse.json({ error: 'Unauthorized' }, { status: 401, headers: NO_STORE_HEADERS });
     }
     if (user.role !== 'admin' && !SEO_READABLE.has(collection)) {
-      return NextResponse.json({ error: 'Forbidden' }, { status: 403 });
+      return NextResponse.json({ error: 'Forbidden' }, { status: 403, headers: NO_STORE_HEADERS });
     }
   }
 
-  const items = await readCollection(collection);
+  const isFresh =
+    Boolean(user) ||
+    request.nextUrl?.searchParams?.get('fresh') === '1' ||
+    request.nextUrl?.searchParams?.has('_t');
+
+  const items = await readCollection(collection, { bypassCache: isFresh });
   const dbErr = getLastDbError();
   const isPrivate = PRIVATE_COLLECTIONS.has(collection);
   const headers =
-    isPrivate || dbErr
-      ? { 'Cache-Control': 'private, no-store' }
+    isPrivate || dbErr || isFresh
+      ? { ...NO_STORE_HEADERS }
       : {
           'Cache-Control': 'public, max-age=60, s-maxage=3600, stale-while-revalidate=86400',
         };
@@ -51,12 +61,12 @@ export async function GET(_request, context) {
 export async function POST(request, context) {
   const { collection } = await context.params;
   if (!isValidCollection(collection)) {
-    return NextResponse.json({ error: 'Unknown collection' }, { status: 404 });
+    return NextResponse.json({ error: 'Unknown collection' }, { status: 404, headers: NO_STORE_HEADERS });
   }
 
   const user = await getSessionUser();
   if (!user) {
-    return NextResponse.json({ error: 'Unauthorized' }, { status: 401 });
+    return NextResponse.json({ error: 'Unauthorized' }, { status: 401, headers: NO_STORE_HEADERS });
   }
 
   try {
@@ -66,7 +76,7 @@ export async function POST(request, context) {
       if (collection === 'blogs' || collection === 'blogCategories') {
         const item = await createItem(collection, payload);
         safeRevalidate(collection);
-        return NextResponse.json({ item }, { status: 201 });
+        return NextResponse.json({ item }, { status: 201, headers: NO_STORE_HEADERS });
       }
       if (collection === 'pageSeo') {
         const req = await createSeoRequest({
@@ -77,19 +87,19 @@ export async function POST(request, context) {
           currentData: {},
           submittedBy: user.email,
         });
-        return NextResponse.json({ pendingApproval: true, item: req }, { status: 201 });
+        return NextResponse.json({ pendingApproval: true, item: req }, { status: 201, headers: NO_STORE_HEADERS });
       }
-      return NextResponse.json({ error: 'Forbidden for SEO role' }, { status: 403 });
+      return NextResponse.json({ error: 'Forbidden for SEO role' }, { status: 403, headers: NO_STORE_HEADERS });
     }
 
     if (user.role !== 'admin') {
-      return NextResponse.json({ error: 'Forbidden' }, { status: 403 });
+      return NextResponse.json({ error: 'Forbidden' }, { status: 403, headers: NO_STORE_HEADERS });
     }
 
     const item = await createItem(collection, payload);
     safeRevalidate(collection);
-    return NextResponse.json({ item }, { status: 201 });
+    return NextResponse.json({ item }, { status: 201, headers: NO_STORE_HEADERS });
   } catch (err) {
-    return NextResponse.json({ error: err.message || 'Invalid payload' }, { status: 400 });
+    return NextResponse.json({ error: err.message || 'Invalid payload' }, { status: 400, headers: NO_STORE_HEADERS });
   }
 }
