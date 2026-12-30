@@ -33,6 +33,7 @@ const OurValues = () => {
             <a
               className="home-pride-values-button"
               href="/tile-adhesive-homepride-about"
+              aria-label="Learn more about Home Pride values"
             >
               Learn More
             </a>
@@ -41,7 +42,9 @@ const OurValues = () => {
             <img
               className="home-pride-values-image"
               src={OurValuesImg.src || OurValuesImg}
-              alt="Home Pride tile adhesive in a modern bathroom"
+              alt="Home Pride core values and quality testing"
+              width="768"
+              height="507"
               loading="lazy"
               decoding="async"
             />

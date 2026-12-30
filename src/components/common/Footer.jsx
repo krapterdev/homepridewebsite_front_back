@@ -111,9 +111,13 @@ const Footer = () => {
               {/* Replace this text logo with your exact logo image URL */}
               <img
                 src={logo.src || logo}
-                alt="logo"
-                width="320px"
-               loading="lazy" decoding="async"/>
+                alt="Home Pride Adhesive logo"
+                width="320"
+                height="108"
+                style={{ width: '100%', maxWidth: '320px', height: 'auto', maxHeight: '100%', objectFit: 'contain' }}
+                loading="lazy"
+                decoding="async"
+              />
             </Link>
             <p className="hp-footer-brand-description">
               We Turn Your Ideas Into Reality. Our Mission Is To
@@ -267,8 +271,11 @@ const Footer = () => {
                     className="hp-footer-product-image"
                     src={footerprodectimg1.src || footerprodectimg1}
                     alt="Home Pride 999 Tile Adhesive"
+                    width="180"
+                    height="165"
                     loading="lazy"
-                   decoding="async"/>
+                    decoding="async"
+                  />
                 </div>
                 <div className="hp-footer-product-info">
                   <span className="hp-footer-product-title">
@@ -286,8 +293,11 @@ const Footer = () => {
                     className="hp-footer-product-image"
                     src={footerprodectimg2.src || footerprodectimg2}
                     alt="Home Pride 1005 – Type 3 Cement-Based Tile Adhesive"
+                    width="180"
+                    height="165"
                     loading="lazy"
-                   decoding="async"/>
+                    decoding="async"
+                  />
                 </div>
                 <div className="hp-footer-product-info">
                   <span className="hp-footer-product-title">
@@ -301,8 +311,11 @@ const Footer = () => {
                 className="hp-footer-play"
                 src="https://play.google.com/intl/en_us/badges/static/images/badges/en_badge_web_generic.png"
                 alt="Get it on Google Play"
+                width="235"
+                height="91"
                 loading="lazy"
-               decoding="async"/>
+                decoding="async"
+              />
             </Link>
           </div>
         </div>

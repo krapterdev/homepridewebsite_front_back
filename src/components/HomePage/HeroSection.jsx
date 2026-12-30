@@ -40,7 +40,7 @@ export default function HeroSection({
         next.add(nextIdx);
         return next;
       });
-    }, currentSlide === 0 ? 1800 : 150);
+    }, currentSlide === 0 ? 3500 : 150);
     return () => clearTimeout(preloadTimer);
   }, [currentSlide, totalSlides]);
 
@@ -139,6 +139,8 @@ export default function HeroSection({
                     ? slide.alt
                     : ""
                 }
+                width="1920"
+                height="700"
                 draggable="false"
                 fetchPriority={
                   index === 0 ? "high" : "auto"

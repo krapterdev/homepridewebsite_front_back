@@ -12,7 +12,9 @@ const AboutCompany = () => {
             <img
               className="home-pride-about-image"
               src="/uploads/site/e07279-Vision-1536x1013-2.webp"
-              alt="Home Pride tile adhesive in a modern bathroom"
+              alt="Modern bathroom tiled with Home Pride adhesive"
+              width="768"
+              height="507"
               loading="lazy"
               decoding="async"
             />
@@ -36,6 +38,7 @@ const AboutCompany = () => {
             <Link
               className="home-pride-about-button"
               href="/tile-adhesive-homepride-about"
+              aria-label="Learn more about Home Pride company"
             >
               Learn More
             </Link>

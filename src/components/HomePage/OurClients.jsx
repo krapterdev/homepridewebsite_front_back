@@ -31,7 +31,14 @@ const OurClients = ({ clients }) => {
         <div className="hp-clients-grid">
           {list.map((client) => (
             <div className="hp-client-card" key={client.id || client.name}>
-              <img src={imgSrc(client.image)} alt={client.alt || client.name} loading="lazy"  decoding="async"/>
+              <img
+                src={imgSrc(client.image)}
+                alt={client.alt || client.name}
+                width="200"
+                height="120"
+                loading="lazy"
+                decoding="async"
+              />
             </div>
           ))}
         </div>

@@ -132,6 +132,8 @@ const OurSolution = ({ solutions }) => {
             <img
               src={imgSrc(product.image)}
               alt={product.alt || product.title}
+              width="400"
+              height="300"
               loading="lazy"
               decoding="async"
             />
@@ -141,7 +143,7 @@ const OurSolution = ({ solutions }) => {
               {/* <h4 style={{ textDecoration: "underline", fontSize: "20px" }}>
                 {product.title}
               </h4> */}
-              <h4
+              <h3
                 style={{
                   textDecoration: "underline",
                   fontSize: "22px !important",
@@ -151,7 +153,7 @@ const OurSolution = ({ solutions }) => {
                 }}
               >
                 {product.title}
-              </h4>
+              </h3>
               <div className="hp-card-description" dangerouslySetInnerHTML={{ __html: product.description || '' }} />
 
             </div>
@@ -162,6 +164,7 @@ const OurSolution = ({ solutions }) => {
       <Link
         className="hp-learn-more"
         href="/tile-adhesive-homepride-about"
+        aria-label="Know more about Home Pride tile adhesive solutions"
         rel="noopener noreferrer"
       >
         Know More

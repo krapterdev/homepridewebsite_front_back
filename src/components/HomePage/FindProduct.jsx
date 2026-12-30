@@ -144,7 +144,11 @@ const FindProduct = () => {
           </div>
 
           <div className="hp-find-product-button-wrap">
-            <a className="hp-find-product-button" href="/products/">
+            <a
+              className="hp-find-product-button"
+              href="/products/"
+              aria-label="Explore all Home Pride products"
+            >
               Know More
             </a>
           </div>

@@ -52,6 +52,39 @@
     display: block;
 }
 
+.hp-video-facade {
+    position: relative;
+    width: 100%;
+    height: 100%;
+    padding: 0;
+    border: 0;
+    background: #111;
+    cursor: pointer;
+    display: block;
+    overflow: hidden;
+}
+
+.hp-video-facade img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    display: block;
+}
+
+.hp-video-play-btn {
+    position: absolute;
+    inset: 0;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    background: rgba(0, 0, 0, 0.2);
+    transition: background-color 0.2s ease;
+}
+
+.hp-video-facade:hover .hp-video-play-btn {
+    background: rgba(0, 0, 0, 0.35);
+}
+
 /* ----- Mobile ----- */
 
 @media (max-width: 768px) {

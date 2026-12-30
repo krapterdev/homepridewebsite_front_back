@@ -48,7 +48,16 @@ const nextConfig = {
       { key: 'Cache-Control', value: 'public, max-age=2592000, stale-while-revalidate=86400' },
       { key: 'Accept-Ranges', value: 'bytes' },
     ];
+    const securityHeaders = [
+      { key: 'X-Content-Type-Options', value: 'nosniff' },
+      { key: 'X-Frame-Options', value: 'SAMEORIGIN' },
+      { key: 'Referrer-Policy', value: 'strict-origin-when-cross-origin' },
+      { key: 'Strict-Transport-Security', value: 'max-age=31536000; includeSubDomains; preload' },
+      { key: 'Cross-Origin-Opener-Policy', value: 'same-origin-allow-popups' },
+      { key: 'Permissions-Policy', value: 'camera=(), microphone=(), geolocation=()' },
+    ];
     return [
+      { source: '/:path*', headers: securityHeaders },
       { source: '/uploads/:path*', headers: immutableHeaders },
       { source: '/products/:path*', headers: immutableHeaders },
       { source: '/banners/:path*', headers: immutableHeaders },

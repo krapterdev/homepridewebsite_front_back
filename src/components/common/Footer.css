@@ -9,8 +9,9 @@
     padding: 105px 16px 110px;
     background: #ff0808;
     color: #ffffff;
-    font-family: 'Raleway', sans-serif;
+    font-family: var(--font-body, 'Raleway', sans-serif);
     box-sizing: border-box;
+    contain: layout style;
 }
 
 .hp-footer-red *,
@@ -128,7 +129,7 @@
 .hp-footer-heading {
     margin: 15px 0 35px;
     color: #ffffff;
-    font-family: 'Abel', sans-serif;
+    font-family: var(--font-heading, 'Abel', sans-serif);
     font-size: 26px;
     font-weight: 700;
     line-height: 1.2;
@@ -173,7 +174,7 @@
     display: inline-block;
     margin: 0 0 20px;
     color: #ffffff;
-    font-family: 'Abel', sans-serif;
+    font-family: var(--font-heading, 'Abel', sans-serif);
     font-size: 14px;
     font-weight: 500;
     text-transform: uppercase;
@@ -271,7 +272,7 @@
     display: block;
     margin: 0;
     color: #111111;
-    font-family: 'Abel', sans-serif;
+    font-family: var(--font-heading, 'Abel', sans-serif);
     font-size: 12px;
     font-weight: 600;
     line-height: 1.8;
@@ -281,7 +282,7 @@
     display: block;
     margin-top: 9px;
     color: #999999;
-    font-family: 'Raleway', sans-serif;
+    font-family: var(--font-body, 'Raleway', sans-serif);
     font-size: 14px;
 }
 
@@ -527,6 +528,7 @@
     flex-direction: column;
     align-items: center;
     gap: 10px;
+    contain: layout style;
 }
 
 /* WhatsApp chatbot image */
@@ -688,5 +690,5 @@
 .copyright-footer-section .copy-right-text {
     font-weight: 400;
     font-size: 13px;
-    font-family: 'Raleway';
+    font-family: var(--font-body, 'Raleway', sans-serif);
 }
